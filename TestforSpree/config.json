@@ -1,0 +1,13 @@
+{
+  "spree_url": "http://localhost:3000",
+  "dashboard_url": "http://localhost:5173",
+  "storefront_url": "http://localhost:3001/us/en",
+  "psql": "D:/thesis_revision/case_study_4_spree/spree_env/pgsql/bin/psql.exe",
+  "pg": {"host": "localhost", "port": 5433, "user": "postgres", "database": "spree_development", "password_env": "PGPASSWORD"},
+  "setup_token_command": ". 'D:/thesis_revision/case_study_4_spree/spree_env/spree-env.ps1'; Set-Location 'D:/thesis_revision/case_study_4_spree/spree_env/server'; ruby bin/rails spree:setup:token",
+  "credentials_file": "work/admin.json",
+  "storefront_env_file": "D:/thesis_revision/case_study_4_spree/spree_env/storefront/.env.local",
+  "playwright_package_json": "D:/thesis_revision/case_study_4_spree/spree_env/storefront/package.json",
+  "spree_log_file": "D:/thesis_revision/case_study_4_spree/spree_env/server/log/development.log",
+  "browser_channel": "msedge"
+}
