@@ -1,0 +1,21 @@
+{
+  "openmrs_url": "http://localhost:8080/openmrs",
+  "admin_user": "admin",
+  "admin_password_env": "OPENMRS_ADMIN_PASSWORD",
+  "db": {
+    "client": "C:/Program Files/MariaDB 10.11/bin/mariadb.exe",
+    "dump": "C:/Program Files/MariaDB 10.11/bin/mariadb-dump.exe",
+    "host": "localhost",
+    "port": 3306,
+    "database": "openmrs",
+    "user": "openmrs",
+    "password_env": "OPENMRS_DB_PASSWORD"
+  },
+  "openmrs_stop_cmd": "\"C:/apache-tomcat-11.0.7/bin/shutdown.bat\"",
+  "openmrs_start_cmd": "\"C:/apache-tomcat-11.0.7/bin/startup.bat\"",
+  "start_timeout_seconds": 600,
+  "python": "python",
+  "browser_channel": "msedge",
+  "headless": true,
+  "log_files": []
+}

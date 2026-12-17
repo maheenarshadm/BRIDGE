@@ -1,0 +1,9 @@
+{
+  "name": "openmrs-bridge-new-system-tests",
+  "private": true,
+  "type": "module",
+  "description": "BRIDGE test databases for OpenMRS: import into a fresh OpenMRS and run the 55 test cases (Playwright + REST)",
+  "dependencies": {
+    "@playwright/test": "1.60.0"
+  }
+}

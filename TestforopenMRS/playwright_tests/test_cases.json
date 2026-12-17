@@ -1,0 +1,2412 @@
+[
+ {
+  "tc": "TC-OM-01",
+  "rule": "C03-BDV-R1",
+  "dmn_rule_id": "Decision_BirthdateValidity_Rule_1",
+  "decision": "Birthdate Validity",
+  "rule_n": 1,
+  "family": "BDV",
+  "condition": "Birthdate > evaluationTime",
+  "output": "birthdateValid = false, reasonCode = \"birthdate.future\"",
+  "db": "P08",
+  "subject": "person_id=79000002",
+  "inputs": {
+   "birthdate": 1,
+   "evaluationTime": 0
+  },
+  "status": "to run",
+  "screen": "person",
+  "target": {
+   "family": "P79000002"
+  },
+  "group": "P08/person/79000002",
+  "records": [
+   "select person_id, gender, birthdate, dead, death_date, cause_of_death, cause_of_death_non_coded, date_changed from person where person_id=501"
+  ],
+  "input_text": "Person P79000002: birthdate the test day +1 (2026-12-17); not deceased; coded cause of death not set; non-coded cause of death not set.",
+  "present": [
+   "Cannot be a date in the future"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P79000002\" (added so that the tester can find the person).",
+   "The person has gender \"U\" (unknown); the generated gender is empty and OpenMRS requires one."
+  ]
+ },
+ {
+  "tc": "TC-OM-02",
+  "rule": "C03-DRC-R1",
+  "dmn_rule_id": "Decision_DeathRecordConsistency_Rule_1",
+  "decision": "Death Record Consistency",
+  "rule_n": 1,
+  "family": "DRC",
+  "condition": "Dead = false",
+  "output": "deathRecordValid = true, reasonCode = \"notApplicable\"",
+  "db": "P52",
+  "subject": "person_id=80000003",
+  "inputs": {
+   "dead": 0,
+   "causeOfDeathNonCodedSet": false,
+   "causeOfDeathSet": false
+  },
+  "status": "to run",
+  "screen": "person",
+  "target": {
+   "family": "P80000003"
+  },
+  "group": "P52/person/80000003",
+  "records": [
+   "select person_id, gender, birthdate, dead, death_date, cause_of_death, cause_of_death_non_coded, date_changed from person where person_id=502"
+  ],
+  "input_text": "Person P80000003: birthdate none; not deceased; coded cause of death not set; non-coded cause of death not set.",
+  "present": [],
+  "absent": [
+   "Either cause of death or cause of death non coded should be set. Not both.",
+   "Cause of Death or Cause of Death (non coded) is required for people marked as deceased."
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P80000003\" (added so that the tester can find the person).",
+   "The person has gender \"U\" (unknown); the generated gender is empty and OpenMRS requires one."
+  ]
+ },
+ {
+  "tc": "TC-OM-03",
+  "rule": "C03-DRC-R2",
+  "dmn_rule_id": "Decision_DeathRecordConsistency_Rule_2",
+  "decision": "Death Record Consistency",
+  "rule_n": 2,
+  "family": "DRC",
+  "condition": "Dead = true AND Cause Of Death Set = true AND Cause Of Death Non Coded Set = true",
+  "output": "deathRecordValid = false, reasonCode = \"Person.dead.shouldHaveOnlyOneCauseOfDeathOrCauseOfDeathNonCodedSet\"",
+  "db": "P08",
+  "subject": "person_id=81000004",
+  "inputs": {
+   "dead": 1,
+   "causeOfDeathNonCodedSet": true,
+   "causeOfDeathSet": true
+  },
+  "status": "to run",
+  "screen": "person",
+  "target": {
+   "family": "P81000004"
+  },
+  "group": "P08/person/81000004",
+  "records": [
+   "select person_id, gender, birthdate, dead, death_date, cause_of_death, cause_of_death_non_coded, date_changed from person where person_id=503"
+  ],
+  "input_text": "Person P81000004: birthdate none; deceased; coded cause of death set; non-coded cause of death \"1\".",
+  "present": [
+   "Either cause of death or cause of death non coded should be set. Not both."
+  ],
+  "absent": [
+   "Cause of Death or Cause of Death (non coded) is required for people marked as deceased."
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P81000004\" (added so that the tester can find the person).",
+   "The person has gender \"U\" (unknown); the generated gender is empty and OpenMRS requires one."
+  ]
+ },
+ {
+  "tc": "TC-OM-04",
+  "rule": "C03-DRC-R3",
+  "dmn_rule_id": "Decision_DeathRecordConsistency_Rule_3",
+  "decision": "Death Record Consistency",
+  "rule_n": 3,
+  "family": "DRC",
+  "condition": "Dead = true AND Cause Of Death Set = false AND Cause Of Death Non Coded Set = false",
+  "output": "deathRecordValid = false, reasonCode = \"Person.dead.causeOfDeathAndCauseOfDeathNonCodedNull\"",
+  "db": "P08",
+  "subject": "person_id=80000003",
+  "inputs": {
+   "dead": 1,
+   "causeOfDeathNonCodedSet": false,
+   "causeOfDeathSet": false
+  },
+  "status": "to run",
+  "screen": "person",
+  "target": {
+   "family": "P80000003"
+  },
+  "group": "P08/person/80000003",
+  "records": [
+   "select person_id, gender, birthdate, dead, death_date, cause_of_death, cause_of_death_non_coded, date_changed from person where person_id=502"
+  ],
+  "input_text": "Person P80000003: birthdate none; deceased; coded cause of death not set; non-coded cause of death not set.",
+  "present": [
+   "Cause of Death or Cause of Death (non coded) is required for people marked as deceased."
+  ],
+  "absent": [
+   "Either cause of death or cause of death non coded should be set. Not both."
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P80000003\" (added so that the tester can find the person).",
+   "The person has gender \"U\" (unknown); the generated gender is empty and OpenMRS requires one."
+  ]
+ },
+ {
+  "tc": "TC-OM-05",
+  "rule": "C03-DRC-R4",
+  "dmn_rule_id": "Decision_DeathRecordConsistency_Rule_4",
+  "decision": "Death Record Consistency",
+  "rule_n": 4,
+  "family": "DRC",
+  "condition": "Dead = true AND Cause Of Death Set = true AND Cause Of Death Non Coded Set = false",
+  "output": "deathRecordValid = true, reasonCode = \"codedCauseOnly\"",
+  "db": "P46",
+  "subject": "person_id=83000006",
+  "inputs": {
+   "dead": 1,
+   "causeOfDeathNonCodedSet": false,
+   "causeOfDeathSet": true
+  },
+  "status": "to run",
+  "screen": "person",
+  "target": {
+   "family": "P83000006"
+  },
+  "group": "P46/person/83000006",
+  "records": [
+   "select person_id, gender, birthdate, dead, death_date, cause_of_death, cause_of_death_non_coded, date_changed from person where person_id=505"
+  ],
+  "input_text": "Person P83000006: birthdate none; deceased; coded cause of death set; non-coded cause of death not set.",
+  "present": [],
+  "absent": [
+   "Either cause of death or cause of death non coded should be set. Not both.",
+   "Cause of Death or Cause of Death (non coded) is required for people marked as deceased."
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P83000006\" (added so that the tester can find the person).",
+   "The person has gender \"U\" (unknown); the generated gender is empty and OpenMRS requires one."
+  ]
+ },
+ {
+  "tc": "TC-OM-06",
+  "rule": "C03-DRC-R5",
+  "dmn_rule_id": "Decision_DeathRecordConsistency_Rule_5",
+  "decision": "Death Record Consistency",
+  "rule_n": 5,
+  "family": "DRC",
+  "condition": "Dead = true AND Cause Of Death Set = false AND Cause Of Death Non Coded Set = true",
+  "output": "deathRecordValid = true, reasonCode = \"nonCodedCauseOnly\"",
+  "db": "P52",
+  "subject": "person_id=84000007",
+  "inputs": {
+   "dead": 1,
+   "causeOfDeathNonCodedSet": true,
+   "causeOfDeathSet": false
+  },
+  "status": "to run",
+  "screen": "person",
+  "target": {
+   "family": "P84000007"
+  },
+  "group": "P52/person/84000007",
+  "records": [
+   "select person_id, gender, birthdate, dead, death_date, cause_of_death, cause_of_death_non_coded, date_changed from person where person_id=506"
+  ],
+  "input_text": "Person P84000007: birthdate none; deceased; coded cause of death not set; non-coded cause of death \"1\".",
+  "present": [],
+  "absent": [
+   "Either cause of death or cause of death non coded should be set. Not both.",
+   "Cause of Death or Cause of Death (non coded) is required for people marked as deceased."
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P84000007\" (added so that the tester can find the person).",
+   "The person has gender \"U\" (unknown); the generated gender is empty and OpenMRS requires one."
+  ]
+ },
+ {
+  "tc": "TC-OM-07",
+  "rule": "C03-PIR-R1",
+  "dmn_rule_id": "Decision_PreferredIdentifierRequirement_Rule_1",
+  "decision": "Preferred Identifier Requirement",
+  "rule_n": 1,
+  "family": "PIR",
+  "condition": "Preferred Identifier Count >= 1",
+  "output": "preferredIdentifierValid = true, reasonCode = \"preferredChosen\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=32000001",
+  "inputs": {
+   "preferredIdentifierCount": 3,
+   "identifierCount": 3
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P64000001"
+  },
+  "group": "P08/patient/64000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=528 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P64000001 has 3 identifier(s): \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1) <- case identifier; \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1); \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1).",
+  "ambiguous_identifier": true,
+  "identifier": "X",
+  "present": [],
+  "absent": [
+   "Select a preferred identifier"
+  ],
+  "reached": [
+   "Patient saved",
+   "Select a preferred identifier"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P64000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "3 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-08",
+  "rule": "C03-PIR-R2",
+  "dmn_rule_id": "Decision_PreferredIdentifierRequirement_Rule_2",
+  "decision": "Preferred Identifier Requirement",
+  "rule_n": 2,
+  "family": "PIR",
+  "condition": "Preferred Identifier Count = 0 AND Identifier Count = 1",
+  "output": "preferredIdentifierValid = true, reasonCode = \"singleIdentifierExempt\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=35000016",
+  "inputs": {
+   "preferredIdentifierCount": 0,
+   "identifierCount": 1
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P35000001"
+  },
+  "group": "P08/patient/35000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=531 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P35000001 has 1 identifier(s): \"X\" (type format None, location behaviour None, uniqueness None, location set, preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "X",
+  "present": [],
+  "absent": [
+   "Select a preferred identifier"
+  ],
+  "reached": [
+   "Patient saved",
+   "Select a preferred identifier"
+  ],
+  "db_expect": [
+   {
+    "sql": "select preferred from patient_identifier where patient_identifier_id=516",
+    "equals": "1",
+    "what": "OpenMRS makes the only identifier the preferred one"
+   }
+  ],
+  "context": [
+   "The patient has the name \"Bridge P35000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them)."
+  ]
+ },
+ {
+  "tc": "TC-OM-09",
+  "rule": "C03-PIR-R3",
+  "dmn_rule_id": "Decision_PreferredIdentifierRequirement_Rule_3",
+  "decision": "Preferred Identifier Requirement",
+  "rule_n": 3,
+  "family": "PIR",
+  "condition": "Preferred Identifier Count = 0 AND Identifier Count != 1",
+  "output": "preferredIdentifierValid = false, reasonCode = \"error.preferredIdentifier\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=40000020",
+  "inputs": {
+   "preferredIdentifierCount": 0,
+   "identifierCount": 2
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P40000001"
+  },
+  "group": "P08/patient/40000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=535 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P40000001 has 2 identifier(s): \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 0) <- case identifier; \"1\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 0).",
+  "ambiguous_identifier": false,
+  "identifier": "X",
+  "present": [
+   "Select a preferred identifier"
+  ],
+  "absent": [],
+  "reached": [
+   "Patient saved",
+   "Select a preferred identifier"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P40000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "2 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-10",
+  "rule": "C03-ILR-R1",
+  "dmn_rule_id": "Decision_IdentifierLocationRequirement_Rule_1",
+  "decision": "Identifier Location Requirement",
+  "rule_n": 1,
+  "family": "ILR",
+  "condition": "Location Set = true",
+  "output": "locationRequirementValid = true, reasonCode = \"locationProvided\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=35000016",
+  "inputs": {
+   "locationSet": true,
+   "locationBehavior": null
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P35000001"
+  },
+  "group": "P08/patient/35000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=531 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P35000001 has 1 identifier(s): \"X\" (type format None, location behaviour None, uniqueness None, location set, preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "X",
+  "present": [],
+  "absent": [
+   "Identifier Location cannot be null for X"
+  ],
+  "reached": [
+   "not:Identifier cannot be null or blank",
+   "not:Identifier \"X\" does not match"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P35000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them)."
+  ]
+ },
+ {
+  "tc": "TC-OM-11",
+  "rule": "C03-ILR-R2",
+  "dmn_rule_id": "Decision_IdentifierLocationRequirement_Rule_2",
+  "decision": "Identifier Location Requirement",
+  "rule_n": 2,
+  "family": "ILR",
+  "condition": "Location Set = false AND Location Behavior = \"REQUIRED\"",
+  "output": "locationRequirementValid = false, reasonCode = \"PatientIdentifier.location.null\"",
+  "db": "P46",
+  "subject": "patient_identifier_id=36000017",
+  "inputs": {
+   "locationSet": false,
+   "locationBehavior": "REQUIRED"
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P36000001"
+  },
+  "group": "P46/patient/36000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=532 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P36000001 has 1 identifier(s): \"X\" (type format None, location behaviour REQUIRED, uniqueness None, location none, preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "X",
+  "present": [
+   "Identifier Location cannot be null for X"
+  ],
+  "absent": [],
+  "reached": [
+   "not:Identifier cannot be null or blank",
+   "not:Identifier \"X\" does not match"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P36000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them)."
+  ]
+ },
+ {
+  "tc": "TC-OM-12",
+  "rule": "C03-ILR-R3",
+  "dmn_rule_id": "Decision_IdentifierLocationRequirement_Rule_3",
+  "decision": "Identifier Location Requirement",
+  "rule_n": 3,
+  "family": "ILR",
+  "condition": "Location Set = false AND Location Behavior = \"NOT_USED\"",
+  "output": "locationRequirementValid = true, reasonCode = \"locationNotRequired\"",
+  "db": "P46",
+  "subject": "patient_identifier_id=37000018",
+  "inputs": {
+   "locationSet": false,
+   "locationBehavior": "NOT_USED"
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P37000001"
+  },
+  "group": "P46/patient/37000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=533 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P37000001 has 1 identifier(s): \"X\" (type format None, location behaviour NOT_USED, uniqueness None, location none, preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "X",
+  "present": [],
+  "absent": [
+   "Identifier Location cannot be null for X"
+  ],
+  "reached": [
+   "not:Identifier cannot be null or blank",
+   "not:Identifier \"X\" does not match"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P37000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them)."
+  ]
+ },
+ {
+  "tc": "TC-OM-13",
+  "rule": "C03-IUC-R1",
+  "dmn_rule_id": "Decision_IdentifierUniquenessCheck_Rule_1",
+  "decision": "Identifier Uniqueness Check",
+  "rule_n": 1,
+  "family": "IUC",
+  "condition": "Uniqueness Behavior = \"NON_UNIQUE\"",
+  "output": "identifierUniquenessValid = true, reasonCode = \"nonUniqueTypeExempt\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=44000026",
+  "inputs": {
+   "uniquenessBehavior": "NON_UNIQUE",
+   "inUseByAnotherPatient": false,
+   "duplicateWithinSamePatient": true
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P1"
+  },
+  "group": "P08/patient/1",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=507 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P1 has 1 identifier(s): \"X\" (type format None, location behaviour None, uniqueness NON_UNIQUE, location Unknown Location (context), preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "X",
+  "present": [],
+  "absent": [
+   "Identifier X already in use by another patient",
+   "Identifier X already in use by this patient"
+  ],
+  "reached": [
+   "not:Identifier cannot be null or blank",
+   "not:Identifier \"X\" does not match",
+   "not:Identifier Location cannot be null for X"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P1\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "1 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-15",
+  "rule": "C03-IUC-R3",
+  "dmn_rule_id": "Decision_IdentifierUniquenessCheck_Rule_3",
+  "decision": "Identifier Uniqueness Check",
+  "rule_n": 3,
+  "family": "IUC",
+  "condition": "In Use By Another Patient = false AND Duplicate Within Same Patient At Same Or Null Location = true",
+  "output": "identifierUniquenessValid = false, reasonCode = \"DuplicateIdentifierException\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=32000001",
+  "inputs": {
+   "uniquenessBehavior": null,
+   "inUseByAnotherPatient": false,
+   "duplicateWithinSamePatient": true
+  },
+  "status": "to run",
+  "screen": "patient_dup",
+  "target": {
+   "family": "P64000001"
+  },
+  "group": "P08/patient_dup/64000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=528 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P64000001 has 3 identifier(s): \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1) <- case identifier; \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1); \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1).",
+  "ambiguous_identifier": true,
+  "identifier": "X",
+  "present": [
+   "any:Identifier X already in use by this patient|Identifier X already in use by another patient"
+  ],
+  "absent": [],
+  "reached": [
+   "not:Identifier cannot be null or blank",
+   "not:Identifier \"X\" does not match",
+   "not:Identifier Location cannot be null for X"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P64000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "3 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-17",
+  "rule": "C03-IFV-R2",
+  "dmn_rule_id": "Decision_IdentifierFormatAndCheckDigitValidity_Rule_2",
+  "decision": "Identifier Format Validity",
+  "rule_n": 2,
+  "family": "IFV",
+  "condition": "Identifier Blank = false AND Format Set = true AND Identifier Matches Format = false",
+  "output": "identifierFormatValid = false, reasonCode = \"InvalidIdentifierFormatException\"",
+  "db": "P41",
+  "subject": "patient_identifier_id=42000023",
+  "inputs": {
+   "identifierBlank": false,
+   "formatSet": true,
+   "identifierMatchesFormat": false
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P42000001"
+  },
+  "group": "P41/patient/42000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=537 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P42000001 has 1 identifier(s): \"\" (type format 'a.*', location behaviour None, uniqueness None, location Unknown Location (context), preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "",
+  "present": [
+   "any:Identifier \"\" does not match|Identifier cannot be null or blank"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P42000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "1 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-18",
+  "rule": "C03-IFV-R3",
+  "dmn_rule_id": "Decision_IdentifierFormatAndCheckDigitValidity_Rule_3",
+  "decision": "Identifier Format Validity",
+  "rule_n": 3,
+  "family": "IFV",
+  "condition": "Identifier Blank = false AND Format Set = true AND Identifier Matches Format = true",
+  "output": "identifierFormatValid = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=42000023",
+  "inputs": {
+   "identifierBlank": false,
+   "formatSet": true,
+   "identifierMatchesFormat": true
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P42000001"
+  },
+  "group": "P08/patient/42000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=537 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P42000001 has 1 identifier(s): \"abc\" (type format 'a.*', location behaviour None, uniqueness None, location Unknown Location (context), preferred 0) <- case identifier.",
+  "ambiguous_identifier": false,
+  "identifier": "abc",
+  "present": [],
+  "absent": [
+   "Identifier \"abc\" does not match",
+   "Identifier cannot be null or blank"
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P42000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "1 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-19",
+  "rule": "C03-IFV-R4",
+  "dmn_rule_id": "Decision_IdentifierFormatAndCheckDigitValidity_Rule_4",
+  "decision": "Identifier Format Validity",
+  "rule_n": 4,
+  "family": "IFV",
+  "condition": "Identifier Blank = false AND Format Set = false",
+  "output": "identifierFormatValid = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "patient_identifier_id=32000001",
+  "inputs": {
+   "identifierBlank": false,
+   "formatSet": false,
+   "identifierMatchesFormat": false
+  },
+  "status": "to run",
+  "screen": "patient",
+  "target": {
+   "family": "P64000001"
+  },
+  "group": "P08/patient/64000001",
+  "records": [
+   "select patient_identifier_id, identifier, identifier_type, location_id, preferred, voided, date_changed from patient_identifier where patient_id=528 order by patient_identifier_id"
+  ],
+  "input_text": "Patient P64000001 has 3 identifier(s): \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1) <- case identifier; \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1); \"X\" (type format None, location behaviour None, uniqueness None, location Unknown Location (context), preferred 1).",
+  "ambiguous_identifier": true,
+  "identifier": "X",
+  "present": [],
+  "absent": [
+   "Identifier \"X\" does not match",
+   "Identifier cannot be null or blank"
+  ],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P64000001\", gender \"U\" and, where the generated birthdate is empty, the birthdate test day - 30 years (OpenMRS requires them).",
+   "3 identifier(s) of the patient without a location have OpenMRS's \"Unknown Location\" (decision A): the location check would stop the save first."
+  ]
+ },
+ {
+  "tc": "TC-OM-20",
+  "rule": "C03-PSD-R1",
+  "dmn_rule_id": "Decision_PatientStateDateValidity_Rule_1",
+  "decision": "Patient State Date Validity",
+  "rule_n": 1,
+  "family": "PSD",
+  "condition": "Start Date Set = true AND End Date Set = true AND End Date < startDate",
+  "output": "patientStateDatesValid = false, reasonCode = \"PatientState.error.endDateCannotBeBeforeStartDate\"",
+  "db": "P42",
+  "subject": "patient_state_id=51000001",
+  "inputs": {
+   "endDate": 0,
+   "endDateSet": true,
+   "startDate": 1,
+   "startDateSet": true
+  },
+  "status": "to run",
+  "screen": "program",
+  "group": "P42/program/51000001",
+  "target": {
+   "family": "P1",
+   "program_row": 2,
+   "program_rows": 5,
+   "patient_program_id": 502
+  },
+  "records": [
+   "select patient_program_id, date_enrolled, date_completed, date_changed from patient_program where patient_program_id=502",
+   "select patient_state_id, state, start_date, end_date, voided, date_changed from patient_state where patient_program_id=502"
+  ],
+  "input_text": "Program enrolment 2 of 5 of patient P1; its workflow state starts the test day +1 (2026-12-17) and ends the test day (2026-12-16).",
+  "present": [
+   "End date can't be before start date for a patient state"
+  ],
+  "absent": [],
+  "reached": [
+   "dwr"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P1\".",
+   "The enrolment has the enrolment date the test day (2026-12-16) (generated empty; OpenMRS requires one that is not in the future)."
+  ]
+ },
+ {
+  "tc": "TC-OM-21",
+  "rule": "C03-PSD-R2",
+  "dmn_rule_id": "Decision_PatientStateDateValidity_Rule_2",
+  "decision": "Patient State Date Validity",
+  "rule_n": 2,
+  "family": "PSD",
+  "condition": "Start Date Set = false AND End Date Set = true",
+  "output": "patientStateDatesValid = false, reasonCode = \"PatientState.error.endDateCannotBeBeforeStartDate\"",
+  "db": "P52",
+  "subject": "patient_state_id=52000002",
+  "inputs": {
+   "endDate": 1,
+   "endDateSet": true,
+   "startDate": null,
+   "startDateSet": false
+  },
+  "status": "to run",
+  "screen": "program",
+  "group": "P52/program/52000001",
+  "target": {
+   "family": "P1",
+   "program_row": 3,
+   "program_rows": 5,
+   "patient_program_id": 503
+  },
+  "records": [
+   "select patient_program_id, date_enrolled, date_completed, date_changed from patient_program where patient_program_id=503",
+   "select patient_state_id, state, start_date, end_date, voided, date_changed from patient_state where patient_program_id=503"
+  ],
+  "input_text": "Program enrolment 3 of 5 of patient P1; its workflow state starts none and ends the test day +1 (2026-12-17).",
+  "present": [
+   "End date can't be before start date for a patient state"
+  ],
+  "absent": [],
+  "reached": [
+   "dwr"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P1\".",
+   "The enrolment has the enrolment date the test day (2026-12-16) (generated empty; OpenMRS requires one that is not in the future)."
+  ]
+ },
+ {
+  "tc": "TC-OM-22",
+  "rule": "C03-PSD-R3",
+  "dmn_rule_id": "Decision_PatientStateDateValidity_Rule_3",
+  "decision": "Patient State Date Validity",
+  "rule_n": 3,
+  "family": "PSD",
+  "condition": "Start Date Set = true AND End Date Set = true AND End Date >= startDate",
+  "output": "patientStateDatesValid = true, reasonCode = \"closedStateValid\"",
+  "db": "P08",
+  "subject": "patient_state_id=51000001",
+  "inputs": {
+   "endDate": 1,
+   "endDateSet": true,
+   "startDate": 1,
+   "startDateSet": true
+  },
+  "status": "to run",
+  "screen": "program",
+  "group": "P08/program/51000001",
+  "target": {
+   "family": "P1",
+   "program_row": 2,
+   "program_rows": 5,
+   "patient_program_id": 502
+  },
+  "records": [
+   "select patient_program_id, date_enrolled, date_completed, date_changed from patient_program where patient_program_id=502",
+   "select patient_state_id, state, start_date, end_date, voided, date_changed from patient_state where patient_program_id=502"
+  ],
+  "input_text": "Program enrolment 2 of 5 of patient P1; its workflow state starts the test day +1 (2026-12-17) and ends the test day +1 (2026-12-17).",
+  "present": [],
+  "absent": [
+   "End date can't be before start date for a patient state"
+  ],
+  "reached": [
+   "dwr"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P1\".",
+   "The enrolment has the enrolment date the test day (2026-12-16) (generated empty; OpenMRS requires one that is not in the future)."
+  ]
+ },
+ {
+  "tc": "TC-OM-23",
+  "rule": "C03-PSD-R4",
+  "dmn_rule_id": "Decision_PatientStateDateValidity_Rule_4",
+  "decision": "Patient State Date Validity",
+  "rule_n": 4,
+  "family": "PSD",
+  "condition": "End Date Set = false",
+  "output": "patientStateDatesValid = true, reasonCode = \"openEndedState\"",
+  "db": "P12",
+  "subject": "patient_state_id=54000004",
+  "inputs": {
+   "endDate": null,
+   "endDateSet": false,
+   "startDate": 1,
+   "startDateSet": true
+  },
+  "status": "to run",
+  "screen": "program",
+  "group": "P12/program/54000001",
+  "target": {
+   "family": "P1",
+   "program_row": 5,
+   "program_rows": 5,
+   "patient_program_id": 505
+  },
+  "records": [
+   "select patient_program_id, date_enrolled, date_completed, date_changed from patient_program where patient_program_id=505",
+   "select patient_state_id, state, start_date, end_date, voided, date_changed from patient_state where patient_program_id=505"
+  ],
+  "input_text": "Program enrolment 5 of 5 of patient P1; its workflow state starts the test day +1 (2026-12-17) and ends none.",
+  "present": [],
+  "absent": [
+   "End date can't be before start date for a patient state"
+  ],
+  "reached": [
+   "dwr"
+  ],
+  "db_expect": [],
+  "context": [
+   "The patient has the name \"Bridge P1\".",
+   "The enrolment has the enrolment date the test day (2026-12-16) (generated empty; OpenMRS requires one that is not in the future)."
+  ]
+ },
+ {
+  "tc": "TC-OM-24",
+  "rule": "C03-CLP-R1",
+  "dmn_rule_id": "Decision_ConceptLocalePreferredNameUniqueness_Rule_1",
+  "decision": "Concept Locale-Preferred-Name Uniqueness",
+  "rule_n": 1,
+  "family": "CLP",
+  "condition": "Locale Preferred Name Count >= 2",
+  "output": "localePreferredNameValid = false, reasonCode = \"Concept.error.multipleLocalePreferredNames\"",
+  "db": "P08",
+  "subject": "concept_name_id=1",
+  "inputs": {
+   "localePreferredNameCount": 3
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C1",
+   "concept_id": 506,
+   "names": [
+    "BRIDGE N1",
+    "BRIDGE N2",
+    "BRIDGE N3",
+    "BRIDGE ctx C1"
+   ]
+  },
+  "group": "P08/concept/1",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=506 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=506"
+  ],
+  "input_text": "Concept with 4 name(s): \"BRIDGE N1\" (es, synonym, locale-preferred 1, deleted 0) <- case name; \"BRIDGE N2\" (es, synonym, locale-preferred 1, deleted 0); \"BRIDGE N3\" (es, synonym, locale-preferred 1, deleted 0); \"BRIDGE ctx C1\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [
+   "Only one preferred name is allowed for each locale"
+  ],
+  "absent": [],
+  "reached": [
+   "not:At least one non-empty name is required"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The concept has the English fully specified name \"BRIDGE ctx C1\" (added: the concept screen refuses a concept without one; not in the locale of the case names)."
+  ]
+ },
+ {
+  "tc": "TC-OM-25",
+  "rule": "C03-CLP-R2",
+  "dmn_rule_id": "Decision_ConceptLocalePreferredNameUniqueness_Rule_2",
+  "decision": "Concept Locale-Preferred-Name Uniqueness",
+  "rule_n": 2,
+  "family": "CLP",
+  "condition": "Locale Preferred Name Count <= 1",
+  "output": "localePreferredNameValid = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "concept_name_id=23000025",
+  "inputs": {
+   "localePreferredNameCount": 0
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000001",
+   "concept_id": 542,
+   "names": [
+    "BRIDGE N23000025",
+    "BRIDGE ctx C2000000001"
+   ]
+  },
+  "group": "P08/concept/2000000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=542 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=542"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N23000025\" (fr, synonym, locale-preferred 1, deleted 0) <- case name; \"BRIDGE ctx C2000000001\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [],
+  "absent": [
+   "Only one preferred name is allowed for each locale"
+  ],
+  "reached": [
+   "not:At least one non-empty name is required",
+   "not:Only one fully specifies name is allowed for each locale",
+   "not:Only one short name is allowed for each locale",
+   "not:An index term cannot be the preferred name",
+   "not:A short name cannot be the preferred name",
+   "not:A deleted concept name can't be the preferred name"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-26",
+  "rule": "C03-CFU-R1",
+  "dmn_rule_id": "Decision_ConceptFullySpecifiedNameUniquenessPerLocale_Rule_1",
+  "decision": "Concept Fully-Specified-Name Uniqueness Per Locale",
+  "rule_n": 1,
+  "family": "CFU",
+  "condition": "Fully Specified Name Count In Locale >= 2",
+  "output": "fullySpecifiedNameValid = false, reasonCode = \"Concept.error.multipleFullySpecifiedNames\"",
+  "db": "P08",
+  "subject": "concept_name_id=6000019",
+  "inputs": {
+   "fullySpecifiedNameCountInLocale": 3
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "next",
+   "name": "BRIDGE ctx C8000001",
+   "steps": 1,
+   "concept_id": 536,
+   "names": [
+    "BRIDGE N6000019",
+    "BRIDGE N6000020",
+    "BRIDGE N6000021"
+   ]
+  },
+  "group": "P08/concept/12000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=536 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=536"
+  ],
+  "input_text": "Concept with 3 name(s): \"BRIDGE N6000019\" (fr, FULLY_SPECIFIED, locale-preferred None, deleted 0) <- case name; \"BRIDGE N6000020\" (fr, FULLY_SPECIFIED, locale-preferred None, deleted 0); \"BRIDGE N6000021\" (fr, FULLY_SPECIFIED, locale-preferred None, deleted 0).",
+  "present": [
+   "Only one fully specifies name is allowed for each locale"
+  ],
+  "absent": [],
+  "reached": [
+   "not:At least one non-empty name is required"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish."
+  ]
+ },
+ {
+  "tc": "TC-OM-27",
+  "rule": "C03-CFU-R2",
+  "dmn_rule_id": "Decision_ConceptFullySpecifiedNameUniquenessPerLocale_Rule_2",
+  "decision": "Concept Fully-Specified-Name Uniqueness Per Locale",
+  "rule_n": 2,
+  "family": "CFU",
+  "condition": "Fully Specified Name Count In Locale <= 1",
+  "output": "fullySpecifiedNameValid = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "concept_name_id=23000025",
+  "inputs": {
+   "fullySpecifiedNameCountInLocale": 0
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000001",
+   "concept_id": 542,
+   "names": [
+    "BRIDGE N23000025",
+    "BRIDGE ctx C2000000001"
+   ]
+  },
+  "group": "P08/concept/2000000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=542 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=542"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N23000025\" (fr, synonym, locale-preferred 1, deleted 0) <- case name; \"BRIDGE ctx C2000000001\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [],
+  "absent": [
+   "Only one fully specifies name is allowed for each locale"
+  ],
+  "reached": [
+   "not:At least one non-empty name is required",
+   "not:Only one preferred name is allowed for each locale",
+   "not:Only one short name is allowed for each locale",
+   "not:An index term cannot be the preferred name",
+   "not:A short name cannot be the preferred name",
+   "not:A deleted concept name can't be the preferred name"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-28",
+  "rule": "C03-CSU-R1",
+  "dmn_rule_id": "Decision_ConceptShortNameUniquenessPerLocale_Rule_1",
+  "decision": "Concept Short-Name Uniqueness Per Locale",
+  "rule_n": 1,
+  "family": "CSU",
+  "condition": "Short Name Count In Locale >= 2",
+  "output": "shortNameValid = false, reasonCode = \"Concept.error.multipleShortNames\"",
+  "db": "P08",
+  "subject": "concept_name_id=4000013",
+  "inputs": {
+   "shortNameCountInLocale": 3
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C8000001",
+   "concept_id": 535,
+   "names": [
+    "BRIDGE N4000013",
+    "BRIDGE N4000014",
+    "BRIDGE N4000015",
+    "BRIDGE ctx C8000001"
+   ]
+  },
+  "group": "P08/concept/8000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=535 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=535"
+  ],
+  "input_text": "Concept with 4 name(s): \"BRIDGE N4000013\" (es, SHORT, locale-preferred None, deleted 0) <- case name; \"BRIDGE N4000014\" (es, SHORT, locale-preferred None, deleted 0); \"BRIDGE N4000015\" (es, SHORT, locale-preferred None, deleted 0); \"BRIDGE ctx C8000001\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [
+   "Only one short name is allowed for each locale"
+  ],
+  "absent": [],
+  "reached": [
+   "not:At least one non-empty name is required"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The concept has the English fully specified name \"BRIDGE ctx C8000001\" (added: the concept screen refuses a concept without one; not in the locale of the case names)."
+  ]
+ },
+ {
+  "tc": "TC-OM-29",
+  "rule": "C03-CSU-R2",
+  "dmn_rule_id": "Decision_ConceptShortNameUniquenessPerLocale_Rule_2",
+  "decision": "Concept Short-Name Uniqueness Per Locale",
+  "rule_n": 2,
+  "family": "CSU",
+  "condition": "Short Name Count In Locale <= 1",
+  "output": "shortNameValid = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "concept_name_id=23000025",
+  "inputs": {
+   "shortNameCountInLocale": 0
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000001",
+   "concept_id": 542,
+   "names": [
+    "BRIDGE N23000025",
+    "BRIDGE ctx C2000000001"
+   ]
+  },
+  "group": "P08/concept/2000000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=542 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=542"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N23000025\" (fr, synonym, locale-preferred 1, deleted 0) <- case name; \"BRIDGE ctx C2000000001\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [],
+  "absent": [
+   "Only one short name is allowed for each locale"
+  ],
+  "reached": [
+   "not:At least one non-empty name is required",
+   "not:Only one preferred name is allowed for each locale",
+   "not:Only one fully specifies name is allowed for each locale",
+   "not:An index term cannot be the preferred name",
+   "not:A short name cannot be the preferred name",
+   "not:A deleted concept name can't be the preferred name"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-30",
+  "rule": "C03-CFP-R1",
+  "dmn_rule_id": "Decision_ConceptFullySpecifiedNamePresenceRequirement_Rule_1",
+  "decision": "Concept Fully-Specified-Name Presence Requirement",
+  "rule_n": 1,
+  "family": "CFP",
+  "condition": "Fully Specified Name Count >= 1",
+  "output": "fullySpecifiedNamePresent = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "concept_name_id=7000022",
+  "inputs": {
+   "fullySpecifiedNameCount": 3
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "next",
+   "name": "BRIDGE ctx C8000001",
+   "steps": 2,
+   "concept_id": 537,
+   "names": [
+    "BRIDGE N7000022",
+    "BRIDGE N7000023",
+    "BRIDGE N7000024"
+   ]
+  },
+  "group": "P08/concept/14000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=537 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=537"
+  ],
+  "input_text": "Concept with 3 name(s): \"BRIDGE N7000022\" (fr, FULLY_SPECIFIED, locale-preferred None, deleted 0) <- case name; \"BRIDGE N7000023\" (it, FULLY_SPECIFIED, locale-preferred None, deleted 0); \"BRIDGE N7000024\" (pt, FULLY_SPECIFIED, locale-preferred None, deleted 0).",
+  "present": [],
+  "absent": [
+   "No fully specified name for this concept",
+   "At least one non-empty name is required"
+  ],
+  "reached": [
+   "not:At least one non-empty name is required",
+   "not:Only one preferred name is allowed for each locale",
+   "not:Only one fully specifies name is allowed for each locale",
+   "not:Only one short name is allowed for each locale",
+   "not:An index term cannot be the preferred name",
+   "not:A short name cannot be the preferred name",
+   "not:A deleted concept name can't be the preferred name"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "Environment correction C1 (user decision 2026-12-16): name 7000023 has locale it instead of fr, so the concept has one fully specified name per locale; the number of fully specified names (the rule input) is unchanged.",
+   "Environment correction C1 (user decision 2026-12-16): name 7000024 has locale pt instead of fr, so the concept has one fully specified name per locale; the number of fully specified names (the rule input) is unchanged."
+  ]
+ },
+ {
+  "tc": "TC-OM-31",
+  "rule": "C03-CFP-R2",
+  "dmn_rule_id": "Decision_ConceptFullySpecifiedNamePresenceRequirement_Rule_2",
+  "decision": "Concept Fully-Specified-Name Presence Requirement",
+  "rule_n": 2,
+  "family": "CFP",
+  "condition": "Fully Specified Name Count = 0",
+  "output": "fullySpecifiedNamePresent = false, reasonCode = \"Concept.error.no.FullySpecifiedName\"",
+  "db": "P08",
+  "subject": "concept_name_id=1000004",
+  "inputs": {
+   "fullySpecifiedNameCount": 0
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "spanish",
+   "name": "BRIDGE N1000004",
+   "concept_id": 508,
+   "names": [
+    "BRIDGE N1000004",
+    "BRIDGE N1000005",
+    "BRIDGE N1000006"
+   ]
+  },
+  "group": "P08/concept/2000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=508 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=508"
+  ],
+  "input_text": "Concept with 3 name(s): \"BRIDGE N1000004\" (es, synonym, locale-preferred 1, deleted 0) <- case name; \"BRIDGE N1000005\" (es, synonym, locale-preferred 1, deleted 0); \"BRIDGE N1000006\" (es, synonym, locale-preferred 1, deleted 0).",
+  "present": [
+   "any:No fully specified name for this concept|At least one non-empty name is required"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish."
+  ]
+ },
+ {
+  "tc": "TC-OM-32",
+  "rule": "C03-CPN-R1",
+  "dmn_rule_id": "Decision_ConceptPreferredNameValidity_Rule_1",
+  "decision": "Concept Preferred Name Validity",
+  "rule_n": 1,
+  "family": "CPN",
+  "condition": "Locale Preferred = false",
+  "output": "preferredNameValid = true, reasonCode = \"notApplicable\"",
+  "db": "P42",
+  "subject": "concept_name_id=23000025",
+  "inputs": {
+   "localePreferred": 0,
+   "isIndexTerm": false,
+   "isShortName": false,
+   "voided": "X"
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000001",
+   "concept_id": 540,
+   "names": [
+    "BRIDGE N23000025",
+    "BRIDGE ctx C2000000001"
+   ]
+  },
+  "group": "P42/concept/2000000001",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=540 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=540"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N23000025\" (fr, synonym, locale-preferred 0, deleted 0) <- case name; \"BRIDGE ctx C2000000001\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [],
+  "absent": [
+   "An index term cannot be the preferred name",
+   "A short name cannot be the preferred name",
+   "A deleted concept name can't be the preferred name"
+  ],
+  "reached": [
+   [
+    "not:At least one non-empty name is required",
+    "not:Only one preferred name is allowed for each locale",
+    "not:Only one fully specifies name is allowed for each locale",
+    "not:Only one short name is allowed for each locale"
+   ],
+   [
+    "not:At least one non-empty name is required",
+    "Only one preferred name is allowed for each locale"
+   ]
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-33",
+  "rule": "C03-CPN-R2",
+  "dmn_rule_id": "Decision_ConceptPreferredNameValidity_Rule_2",
+  "decision": "Concept Preferred Name Validity",
+  "rule_n": 2,
+  "family": "CPN",
+  "condition": "Locale Preferred = true AND Is Index Term = true",
+  "output": "preferredNameValid = false, reasonCode = \"Concept.error.preferredName.is.indexTerm\"",
+  "db": "P52",
+  "subject": "concept_name_id=25000027",
+  "inputs": {
+   "localePreferred": 1,
+   "isIndexTerm": true,
+   "isShortName": false,
+   "voided": "X"
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000003",
+   "concept_id": 543,
+   "names": [
+    "BRIDGE N25000027",
+    "BRIDGE ctx C2000000003"
+   ]
+  },
+  "group": "P52/concept/2000000003",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=543 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=543"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N25000027\" (fr, INDEX_TERM, locale-preferred 1, deleted 0) <- case name; \"BRIDGE ctx C2000000003\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [
+   "An index term cannot be the preferred name"
+  ],
+  "absent": [],
+  "reached": [
+   "not:At least one non-empty name is required"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-34",
+  "rule": "C03-CPN-R3",
+  "dmn_rule_id": "Decision_ConceptPreferredNameValidity_Rule_3",
+  "decision": "Concept Preferred Name Validity",
+  "rule_n": 3,
+  "family": "CPN",
+  "condition": "Locale Preferred = true AND Is Index Term = false AND Is Short Name = true",
+  "output": "preferredNameValid = false, reasonCode = \"Concept.error.preferredName.is.shortName\"",
+  "db": "P41",
+  "subject": "concept_name_id=25000027",
+  "inputs": {
+   "localePreferred": 1,
+   "isIndexTerm": false,
+   "isShortName": true,
+   "voided": "X"
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000003",
+   "concept_id": 543,
+   "names": [
+    "BRIDGE N25000027",
+    "BRIDGE ctx C2000000003"
+   ]
+  },
+  "group": "P41/concept/2000000003",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=543 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=543"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N25000027\" (fr, SHORT, locale-preferred 1, deleted 0) <- case name; \"BRIDGE ctx C2000000003\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [
+   "A short name cannot be the preferred name"
+  ],
+  "absent": [],
+  "reached": [
+   "not:At least one non-empty name is required"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-35",
+  "rule": "C03-CPN-R4",
+  "dmn_rule_id": "Decision_ConceptPreferredNameValidity_Rule_4",
+  "decision": "Concept Preferred Name Validity",
+  "rule_n": 4,
+  "family": "CPN",
+  "condition": "Locale Preferred = true AND Is Index Term = false AND Is Short Name = false AND Voided = true",
+  "output": "preferredNameValid = false, reasonCode = \"Concept.error.preferredName.is.voided\"",
+  "db": "P08",
+  "subject": "concept_name_id=26000028",
+  "inputs": {
+   "localePreferred": 1,
+   "isIndexTerm": false,
+   "isShortName": false,
+   "voided": 1
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C2000000004",
+   "concept_id": 545,
+   "names": [
+    "BRIDGE N26000028",
+    "BRIDGE ctx C2000000004"
+   ]
+  },
+  "group": "P08/concept/2000000004",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=545 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=545"
+  ],
+  "input_text": "Concept with 2 name(s): \"BRIDGE N26000028\" (fr, FULLY_SPECIFIED, locale-preferred 1, deleted 1) <- case name; \"BRIDGE ctx C2000000004\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [
+   "A deleted concept name can't be the preferred name"
+  ],
+  "absent": [],
+  "reached": [
+   "not:At least one non-empty name is required"
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The generated case name belongs to no concept; it is attached to a context concept (datatype N/A, class Misc) with an English fully specified name, the only way a screen reaches it."
+  ]
+ },
+ {
+  "tc": "TC-OM-36",
+  "rule": "C03-CPN-R5",
+  "dmn_rule_id": "Decision_ConceptPreferredNameValidity_Rule_5",
+  "decision": "Concept Preferred Name Validity",
+  "rule_n": 5,
+  "family": "CPN",
+  "condition": "Locale Preferred = true AND Is Index Term = false AND Is Short Name = false AND Voided = false",
+  "output": "preferredNameValid = true, reasonCode = \"none\"",
+  "db": "P08",
+  "subject": "concept_name_id=1",
+  "inputs": {
+   "localePreferred": 1,
+   "isIndexTerm": false,
+   "isShortName": false,
+   "voided": 0
+  },
+  "status": "to run",
+  "screen": "concept",
+  "target": {
+   "how": "search",
+   "name": "BRIDGE ctx C1",
+   "concept_id": 506,
+   "names": [
+    "BRIDGE N1",
+    "BRIDGE N2",
+    "BRIDGE N3",
+    "BRIDGE ctx C1"
+   ]
+  },
+  "group": "P08/concept/1",
+  "records": [
+   "select concept_name_id, name, locale, locale_preferred, concept_name_type, voided, date_changed from concept_name where concept_id=506 order by concept_name_id",
+   "select concept_id, datatype_id, class_id, retired, date_changed from concept where concept_id=506"
+  ],
+  "input_text": "Concept with 4 name(s): \"BRIDGE N1\" (es, synonym, locale-preferred 1, deleted 0) <- case name; \"BRIDGE N2\" (es, synonym, locale-preferred 1, deleted 0); \"BRIDGE N3\" (es, synonym, locale-preferred 1, deleted 0); \"BRIDGE ctx C1\" (en, FULLY_SPECIFIED, locale-preferred 0, deleted 0).",
+  "present": [],
+  "absent": [
+   "An index term cannot be the preferred name",
+   "A short name cannot be the preferred name",
+   "A deleted concept name can't be the preferred name"
+  ],
+  "reached": [
+   [
+    "not:At least one non-empty name is required",
+    "not:Only one preferred name is allowed for each locale",
+    "not:Only one fully specifies name is allowed for each locale",
+    "not:Only one short name is allowed for each locale"
+   ],
+   [
+    "not:At least one non-empty name is required",
+    "Only one preferred name is allowed for each locale"
+   ]
+  ],
+  "db_expect": [],
+  "context": [
+   "Every generated name is relabelled \"BRIDGE N<generated id>\" (generated names repeat; OpenMRS refuses duplicate names); generated locale \"X\" is French, \"1\" is Spanish.",
+   "The concept has the English fully specified name \"BRIDGE ctx C1\" (added: the concept screen refuses a concept without one; not in the locale of the case names)."
+  ]
+ },
+ {
+  "tc": "TC-OM-37",
+  "rule": "C03-OVR-R1",
+  "dmn_rule_id": "Decision_ObsValueRequiredByDatatype_Rule_1",
+  "decision": "Obs Value Required By Datatype",
+  "rule_n": 1,
+  "family": "OVR",
+  "condition": "Is Obs Group = true",
+  "output": "requiredValueColumn = \"none (obs group must carry no value column)\"",
+  "db": "P08",
+  "subject": "obs_id=16000001",
+  "inputs": {
+   "isObsGroup": true,
+   "conceptDatatype": 1
+  },
+  "status": "to run",
+  "screen": "obs_edit",
+  "group": "P08/obs_edit/16000001",
+  "target": {
+   "family": "P8000001",
+   "concept_name": "BRIDGE ctx C8000001",
+   "date": "01/01/2000",
+   "value": null,
+   "datatype": "X",
+   "value_field": null,
+   "person_id": 511,
+   "concept_id": 535,
+   "obs_id": 501
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=511 and o.concept_id=535 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=535"
+  ],
+  "input_text": "Generated observation of person P8000001, concept \"BRIDGE ctx C8000001\" (datatype X), date 2000-01-01, value empty; the observation is an obs group (it has a member observation).",
+  "present": [],
+  "absent": [
+   "Cannot be empty or null"
+  ],
+  "reached": [
+   "not:Obs group contains itself recursively"
+  ],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P8000001\"; the concept has the English name \"BRIDGE ctx C8000001\" where it had no fully specified name.",
+   "Environment correction C2 (user decision 2026-12-16): the generated observation listed itself as its own group member; that link is removed and one context member observation (Text, \"BRIDGE context member\") is added, so it is still an obs group (the rule input)."
+  ]
+ },
+ {
+  "tc": "TC-OM-38",
+  "rule": "C03-OVR-R2",
+  "dmn_rule_id": "Decision_ObsValueRequiredByDatatype_Rule_2",
+  "decision": "Obs Value Required By Datatype",
+  "rule_n": 2,
+  "family": "OVR",
+  "condition": "Is Obs Group = false AND Concept Datatype = \"Boolean\"",
+  "output": "requiredValueColumn = \"value_coded (via true/false concept -- no value_boolean column exists)\"",
+  "db": "P49",
+  "subject": "obs_id=35000011",
+  "inputs": {
+   "isObsGroup": false,
+   "conceptDatatype": "Boolean"
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P49/obs/35000011",
+  "target": {
+   "family": "P1",
+   "concept_name": "BRIDGE ctx C16000002",
+   "date": "01/01/2000",
+   "value": null,
+   "datatype": "Boolean",
+   "value_field": "valueBoolean",
+   "person_id": 507,
+   "concept_id": 501
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=507 and o.concept_id=501 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=501"
+  ],
+  "input_text": "Observation of person P1, concept \"BRIDGE ctx C16000002\" (datatype Boolean), date 2000-01-01, value empty.",
+  "present": [
+   "Cannot be empty or null"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P1\"; the concept has the English name \"BRIDGE ctx C16000002\" where it had no fully specified name.",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-39",
+  "rule": "C03-OVR-R3",
+  "dmn_rule_id": "Decision_ObsValueRequiredByDatatype_Rule_3",
+  "decision": "Obs Value Required By Datatype",
+  "rule_n": 3,
+  "family": "OVR",
+  "condition": "Is Obs Group = false AND Concept Datatype = \"Coded\"",
+  "output": "requiredValueColumn = \"value_coded\"",
+  "db": "P52",
+  "subject": "obs_id=35000011",
+  "inputs": {
+   "isObsGroup": false,
+   "conceptDatatype": "Coded"
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P52/obs/35000011",
+  "target": {
+   "family": "P1",
+   "concept_name": "BRIDGE ctx C17000003",
+   "date": "01/01/2000",
+   "value": null,
+   "datatype": "Coded",
+   "value_field": "valueCoded",
+   "person_id": 507,
+   "concept_id": 502
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=507 and o.concept_id=502 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=502"
+  ],
+  "input_text": "Observation of person P1, concept \"BRIDGE ctx C17000003\" (datatype Coded), date 2000-01-01, value empty.",
+  "present": [
+   "Cannot be empty or null"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P1\"; the concept has the English name \"BRIDGE ctx C17000003\" where it had no fully specified name.",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-40",
+  "rule": "C03-OVR-R4",
+  "dmn_rule_id": "Decision_ObsValueRequiredByDatatype_Rule_4",
+  "decision": "Obs Value Required By Datatype",
+  "rule_n": 4,
+  "family": "OVR",
+  "condition": "Is Obs Group = false AND Concept Datatype in (\"Datetime\",\"Date\",\"Time\")",
+  "output": "requiredValueColumn = \"value_datetime\"",
+  "db": "P41",
+  "subject": "obs_id=35000011",
+  "inputs": {
+   "isObsGroup": false,
+   "conceptDatatype": "Date"
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P41/obs/35000011",
+  "target": {
+   "family": "P1",
+   "concept_name": "BRIDGE ctx C18000004",
+   "date": "01/01/2000",
+   "value": null,
+   "datatype": "Date",
+   "value_field": "valueDatetime",
+   "person_id": 507,
+   "concept_id": 503
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=507 and o.concept_id=503 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=503"
+  ],
+  "input_text": "Observation of person P1, concept \"BRIDGE ctx C18000004\" (datatype Date), date 2000-01-01, value empty.",
+  "present": [
+   "Cannot be empty or null"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P1\"; the concept has the English name \"BRIDGE ctx C18000004\" where it had no fully specified name.",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-41",
+  "rule": "C03-OVR-R5",
+  "dmn_rule_id": "Decision_ObsValueRequiredByDatatype_Rule_5",
+  "decision": "Obs Value Required By Datatype",
+  "rule_n": 5,
+  "family": "OVR",
+  "condition": "Is Obs Group = false AND Concept Datatype = \"Numeric\"",
+  "output": "requiredValueColumn = \"value_numeric\"",
+  "db": "P08",
+  "subject": "obs_id=35000011",
+  "inputs": {
+   "isObsGroup": false,
+   "conceptDatatype": "Numeric"
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P08/obs/35000011",
+  "target": {
+   "family": "P1",
+   "concept_name": "BRIDGE ctx C19000005",
+   "date": "01/01/2000",
+   "value": null,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 507,
+   "concept_id": 504
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=507 and o.concept_id=504 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=504"
+  ],
+  "input_text": "Observation of person P1, concept \"BRIDGE ctx C19000005\" (datatype Numeric), date 2000-01-01, value empty. Concept ranges: .",
+  "present": [
+   "Cannot be empty or null"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P1\"; the concept has the English name \"BRIDGE ctx C19000005\" where it had no fully specified name.",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-42",
+  "rule": "C03-OVR-R6",
+  "dmn_rule_id": "Decision_ObsValueRequiredByDatatype_Rule_6",
+  "decision": "Obs Value Required By Datatype",
+  "rule_n": 6,
+  "family": "OVR",
+  "condition": "Is Obs Group = false AND Concept Datatype = \"Text\"",
+  "output": "requiredValueColumn = \"value_text\"",
+  "db": "P09",
+  "subject": "obs_id=35000011",
+  "inputs": {
+   "isObsGroup": false,
+   "conceptDatatype": "Text"
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P09/obs/35000011",
+  "target": {
+   "family": "P1",
+   "concept_name": "BRIDGE ctx C20000006",
+   "date": "01/01/2000",
+   "value": null,
+   "datatype": "Text",
+   "value_field": "valueText",
+   "person_id": 507,
+   "concept_id": 505
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=507 and o.concept_id=505 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=505"
+  ],
+  "input_text": "Observation of person P1, concept \"BRIDGE ctx C20000006\" (datatype Text), date 2000-01-01, value empty.",
+  "present": [
+   "Cannot be empty or null"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P1\"; the concept has the English name \"BRIDGE ctx C20000006\" where it had no fully specified name.",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-43",
+  "rule": "C03-NPV-R1",
+  "dmn_rule_id": "Decision_NumericPrecisionValidity_Rule_1",
+  "decision": "Numeric Precision Validity",
+  "rule_n": 1,
+  "family": "NPV",
+  "condition": "Allow Decimal = true",
+  "output": "precisionValid = true, reasonCode = \"decimalAllowed\"",
+  "db": "P08",
+  "subject": "concept_id=50000002",
+  "inputs": {
+   "allowDecimal": 1
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P08/obs/npv",
+  "target": {
+   "family": "P1",
+   "concept_name": "BRIDGE ctx C50000002",
+   "date": "01/01/2000",
+   "value": 1.5,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 507,
+   "concept_id": 534
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=507 and o.concept_id=534 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=534"
+  ],
+  "input_text": "Observation of person P1, concept \"BRIDGE ctx C50000002\" (datatype Numeric), date 2000-01-01, value 1.5. Concept ranges: allow_decimal 1.",
+  "present": [],
+  "absent": [
+   "Assigning decimal value to numeric concept with \"Allowed decimal\" property set to false is not allowed."
+  ],
+  "reached": [
+   "Observation saved",
+   "The entered value is higher than the maximum expected value",
+   "The entered value is lower than the minimum expected value"
+  ],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P1\"; the concept has the English name \"BRIDGE ctx C50000002\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The value 1.5 is typed by the tester (the rule input is only the concept's allow-decimal setting; a decimal value is needed to see the decision).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-44",
+  "rule": "C03-NAR-R1",
+  "dmn_rule_id": "Decision_NumericAbsoluteRangeValidity_Rule_1",
+  "decision": "Numeric Absolute Range Validity",
+  "rule_n": 1,
+  "family": "NAR",
+  "condition": "Hi Absolute Set = true AND Value Numeric > hiAbsolute",
+  "output": "absoluteRangeValid = false, reasonCode = \"error.value.outOfRange.high\"",
+  "db": "P42",
+  "subject": "obs_id=28000002",
+  "inputs": {
+   "hiAbsolute": 1.0,
+   "hiAbsoluteSet": true,
+   "valueNumeric": 28.0,
+   "lowAbsolute": null,
+   "lowAbsoluteSet": false
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P42/obs/28000002",
+  "target": {
+   "family": "P15000001",
+   "concept_name": "BRIDGE ctx C15000001",
+   "date": "01/01/2000",
+   "value": 28,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 517,
+   "concept_id": 526
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=517 and o.concept_id=526 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=526"
+  ],
+  "input_text": "Observation of person P15000001, concept \"BRIDGE ctx C15000001\" (datatype Numeric), date 2000-01-01, value 28. Concept ranges: hi_absolute 1.0.",
+  "present": [
+   "The entered value is higher than the maximum expected value"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P15000001\"; the concept has the English name \"BRIDGE ctx C15000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-45",
+  "rule": "C03-NAR-R2",
+  "dmn_rule_id": "Decision_NumericAbsoluteRangeValidity_Rule_2",
+  "decision": "Numeric Absolute Range Validity",
+  "rule_n": 2,
+  "family": "NAR",
+  "condition": "Low Absolute Set = true AND Value Numeric < lowAbsolute",
+  "output": "absoluteRangeValid = false, reasonCode = \"error.value.outOfRange.low\"",
+  "db": "P52",
+  "subject": "obs_id=30000004",
+  "inputs": {
+   "hiAbsolute": 1.0,
+   "hiAbsoluteSet": true,
+   "valueNumeric": -39.0,
+   "lowAbsolute": 1.0,
+   "lowAbsoluteSet": true
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P52/obs/30000004",
+  "target": {
+   "family": "P17000001",
+   "concept_name": "BRIDGE ctx C17000001",
+   "date": "01/01/2000",
+   "value": -39,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 518,
+   "concept_id": 528
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=518 and o.concept_id=528 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=528"
+  ],
+  "input_text": "Observation of person P17000001, concept \"BRIDGE ctx C17000001\" (datatype Numeric), date 2000-01-01, value -39. Concept ranges: hi_absolute 1.0, low_absolute 1.0.",
+  "present": [
+   "The entered value is lower than the minimum expected value"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P17000001\"; the concept has the English name \"BRIDGE ctx C17000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-46",
+  "rule": "C03-NAR-R3",
+  "dmn_rule_id": "Decision_NumericAbsoluteRangeValidity_Rule_3",
+  "decision": "Numeric Absolute Range Validity",
+  "rule_n": 3,
+  "family": "NAR",
+  "condition": "true (default row)",
+  "output": "absoluteRangeValid = true, reasonCode = \"withinRange\"",
+  "db": "P08",
+  "subject": "obs_id=28000002",
+  "inputs": {
+   "hiAbsolute": 1.0,
+   "hiAbsoluteSet": true,
+   "valueNumeric": 1.0,
+   "lowAbsolute": null,
+   "lowAbsoluteSet": false
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P08/obs/28000002",
+  "target": {
+   "family": "P15000001",
+   "concept_name": "BRIDGE ctx C15000001",
+   "date": "01/01/2000",
+   "value": 1,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 516,
+   "concept_id": 526
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=516 and o.concept_id=526 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=526"
+  ],
+  "input_text": "Observation of person P15000001, concept \"BRIDGE ctx C15000001\" (datatype Numeric), date 2000-01-01, value 1. Concept ranges: hi_absolute 1.0.",
+  "present": [],
+  "absent": [
+   "The entered value is higher than the maximum expected value",
+   "The entered value is lower than the minimum expected value"
+  ],
+  "reached": [
+   "Observation saved"
+  ],
+  "db_expect": [],
+  "context": [
+   "The person has the name \"Bridge P15000001\"; the concept has the English name \"BRIDGE ctx C15000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-47",
+  "rule": "C03-NIC-R1",
+  "dmn_rule_id": "Decision_NumericInterpretationClassification_Rule_1",
+  "decision": "Numeric Interpretation Classification",
+  "rule_n": 1,
+  "family": "NIC",
+  "condition": "Value Numeric >= hiCritical",
+  "output": "interpretation = \"CRITICALLY_HIGH\"",
+  "db": "P08",
+  "subject": "obs_id=31000005",
+  "inputs": {
+   "hiCritical": 1.0,
+   "valueNumeric": 1.0,
+   "hiNormal": null,
+   "lowCritical": null,
+   "lowNormal": null
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P08/obs/31000005",
+  "target": {
+   "family": "P18000001",
+   "concept_name": "BRIDGE ctx C18000001",
+   "date": "01/01/2000",
+   "value": 1,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 519,
+   "concept_id": 529
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=519 and o.concept_id=529 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=529"
+  ],
+  "input_text": "Observation of person P18000001, concept \"BRIDGE ctx C18000001\" (datatype Numeric), date 2000-01-01, value 1. Concept ranges: hi_critical 1.0.",
+  "present": [
+   "Observation saved"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [
+   {
+    "sql": "select interpretation from obs where person_id=519 and concept_id=529 and voided=0 order by obs_id desc limit 1",
+    "equals": "CRITICALLY_HIGH",
+    "what": "the new observation is stored with interpretation CRITICALLY_HIGH"
+   }
+  ],
+  "context": [
+   "The person has the name \"Bridge P18000001\"; the concept has the English name \"BRIDGE ctx C18000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-48",
+  "rule": "C03-NIC-R2",
+  "dmn_rule_id": "Decision_NumericInterpretationClassification_Rule_2",
+  "decision": "Numeric Interpretation Classification",
+  "rule_n": 2,
+  "family": "NIC",
+  "condition": "Value Numeric > hiNormal",
+  "output": "interpretation = \"HIGH\"",
+  "db": "P12",
+  "subject": "obs_id=32000006",
+  "inputs": {
+   "hiCritical": 1.0,
+   "valueNumeric": 0.0,
+   "hiNormal": -2.0,
+   "lowCritical": null,
+   "lowNormal": null
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P12/obs/32000006",
+  "target": {
+   "family": "P19000001",
+   "concept_name": "BRIDGE ctx C19000001",
+   "date": "01/01/2000",
+   "value": 0,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 521,
+   "concept_id": 530
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=521 and o.concept_id=530 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=530"
+  ],
+  "input_text": "Observation of person P19000001, concept \"BRIDGE ctx C19000001\" (datatype Numeric), date 2000-01-01, value 0. Concept ranges: hi_critical 1.0, hi_normal -2.0.",
+  "present": [
+   "Observation saved"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [
+   {
+    "sql": "select interpretation from obs where person_id=521 and concept_id=530 and voided=0 order by obs_id desc limit 1",
+    "equals": "HIGH",
+    "what": "the new observation is stored with interpretation HIGH"
+   }
+  ],
+  "context": [
+   "The person has the name \"Bridge P19000001\"; the concept has the English name \"BRIDGE ctx C19000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-49",
+  "rule": "C03-NIC-R3",
+  "dmn_rule_id": "Decision_NumericInterpretationClassification_Rule_3",
+  "decision": "Numeric Interpretation Classification",
+  "rule_n": 3,
+  "family": "NIC",
+  "condition": "Value Numeric <= lowCritical",
+  "output": "interpretation = \"CRITICALLY_LOW\"",
+  "db": "P08",
+  "subject": "obs_id=33000007",
+  "inputs": {
+   "hiCritical": 1.0,
+   "valueNumeric": -3.0,
+   "hiNormal": 1.0,
+   "lowCritical": 1.0,
+   "lowNormal": null
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P08/obs/33000007",
+  "target": {
+   "family": "P20000001",
+   "concept_name": "BRIDGE ctx C20000001",
+   "date": "01/01/2000",
+   "value": -3,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 521,
+   "concept_id": 531
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=521 and o.concept_id=531 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=531"
+  ],
+  "input_text": "Observation of person P20000001, concept \"BRIDGE ctx C20000001\" (datatype Numeric), date 2000-01-01, value -3. Concept ranges: hi_critical 1.0, hi_normal 1.0, low_critical 1.0.",
+  "present": [
+   "Observation saved"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [
+   {
+    "sql": "select interpretation from obs where person_id=521 and concept_id=531 and voided=0 order by obs_id desc limit 1",
+    "equals": "CRITICALLY_LOW",
+    "what": "the new observation is stored with interpretation CRITICALLY_LOW"
+   }
+  ],
+  "context": [
+   "The person has the name \"Bridge P20000001\"; the concept has the English name \"BRIDGE ctx C20000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-50",
+  "rule": "C03-NIC-R4",
+  "dmn_rule_id": "Decision_NumericInterpretationClassification_Rule_4",
+  "decision": "Numeric Interpretation Classification",
+  "rule_n": 4,
+  "family": "NIC",
+  "condition": "Value Numeric < lowNormal",
+  "output": "interpretation = \"LOW\"",
+  "db": "P41",
+  "subject": "obs_id=34000008",
+  "inputs": {
+   "hiCritical": 2.0,
+   "valueNumeric": 1.0,
+   "hiNormal": 1.0,
+   "lowCritical": 0.0,
+   "lowNormal": 2.0
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P41/obs/34000008",
+  "target": {
+   "family": "P21000001",
+   "concept_name": "BRIDGE ctx C21000001",
+   "date": "01/01/2000",
+   "value": 1,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 522,
+   "concept_id": 532
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=522 and o.concept_id=532 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=532"
+  ],
+  "input_text": "Observation of person P21000001, concept \"BRIDGE ctx C21000001\" (datatype Numeric), date 2000-01-01, value 1. Concept ranges: hi_critical 2.0, hi_normal 1.0, low_critical 0.0, low_normal 2.0.",
+  "present": [
+   "Observation saved"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [
+   {
+    "sql": "select interpretation from obs where person_id=522 and concept_id=532 and voided=0 order by obs_id desc limit 1",
+    "equals": "LOW",
+    "what": "the new observation is stored with interpretation LOW"
+   }
+  ],
+  "context": [
+   "The person has the name \"Bridge P21000001\"; the concept has the English name \"BRIDGE ctx C21000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-51",
+  "rule": "C03-NIC-R5",
+  "dmn_rule_id": "Decision_NumericInterpretationClassification_Rule_5",
+  "decision": "Numeric Interpretation Classification",
+  "rule_n": 5,
+  "family": "NIC",
+  "condition": "true (default row)",
+  "output": "interpretation = \"NORMAL\"",
+  "db": "P08",
+  "subject": "obs_id=28000002",
+  "inputs": {
+   "hiCritical": null,
+   "valueNumeric": 1.0,
+   "hiNormal": null,
+   "lowCritical": null,
+   "lowNormal": null
+  },
+  "status": "to run",
+  "screen": "obs_add",
+  "group": "P08/obs/28000002",
+  "target": {
+   "family": "P15000001",
+   "concept_name": "BRIDGE ctx C15000001",
+   "date": "01/01/2000",
+   "value": 1,
+   "datatype": "Numeric",
+   "value_field": "valueNumeric",
+   "person_id": 516,
+   "concept_id": 526
+  },
+  "records": [
+   "select o.obs_id, o.person_id, o.concept_id, o.obs_datetime, o.value_numeric, o.value_coded, o.value_text, o.value_datetime, o.obs_group_id, o.interpretation, o.status, o.voided, o.previous_version, r.hi_absolute, r.hi_critical, r.hi_normal, r.low_absolute, r.low_critical, r.low_normal from obs o left join obs_reference_range r on r.obs_id=o.obs_id where o.person_id=516 and o.concept_id=526 order by o.obs_id",
+   "select concept_id, hi_absolute, hi_critical, hi_normal, low_absolute, low_critical, low_normal, allow_decimal from concept_numeric where concept_id=526"
+  ],
+  "input_text": "Observation of person P15000001, concept \"BRIDGE ctx C15000001\" (datatype Numeric), date 2000-01-01, value 1. Concept ranges: hi_absolute 1.0.",
+  "present": [
+   "Observation saved"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [
+   {
+    "sql": "select interpretation from obs where person_id=516 and concept_id=526 and voided=0 order by obs_id desc limit 1",
+    "equals": "NORMAL",
+    "what": "the new observation is stored with interpretation NORMAL"
+   }
+  ],
+  "context": [
+   "The person has the name \"Bridge P15000001\"; the concept has the English name \"BRIDGE ctx C15000001\" where it had no fully specified name.",
+   "The concept has datatype Numeric (generated datatype id has no Numeric meaning in OpenMRS; ObsValidator applies numeric settings only to Numeric concepts).",
+   "The observation is entered through Add Observation with the generated values (decision B): OpenMRS works out the interpretation only for a new observation."
+  ]
+ },
+ {
+  "tc": "TC-OM-52",
+  "rule": "C03-OSU-R1",
+  "dmn_rule_id": "Decision_OrderScheduledDateUrgencyConsistency_Rule_1",
+  "decision": "Order Scheduled Date Urgency Consistency",
+  "rule_n": 1,
+  "family": "OSU",
+  "condition": "Scheduled Date Set = true AND Urgency = \"ON_SCHEDULED_DATE\"",
+  "output": "scheduledDateUrgencyValid = true, reasonCode = \"none\"",
+  "db": "P42",
+  "subject": "order_id=29000002",
+  "inputs": {
+   "scheduledDateSet": true,
+   "urgency": "ON_SCHEDULED_DATE"
+  },
+  "status": "to run",
+  "screen": "api_order",
+  "group": "P42/api_order/29000002",
+  "api": true,
+  "target": {
+   "patient": 526,
+   "concept": 506,
+   "urgency": "ON_SCHEDULED_DATE",
+   "scheduled_day": 1,
+   "order_id": 29000002,
+   "patient_gen": 29000001
+  },
+  "records": [
+   "select order_id, urgency, scheduled_date, order_action, voided, date_created from orders where patient_id=526 order by order_id"
+  ],
+  "input_text": "Order 29000002 of patient P29000001: urgency ON_SCHEDULED_DATE, scheduled date the test day +1 (2026-12-17).",
+  "present": [],
+  "absent": [
+   "Scheduled date should not be set when urgency is not set to on scheduled date",
+   "Scheduled date is required when urgency is set to on scheduled date"
+  ],
+  "reached": [
+   "Order created"
+  ],
+  "db_expect": [],
+  "context": [
+   "Front end: OpenMRS REST API (the legacy UI has no order screen; user decision 2026-12-16).",
+   "The order is sent with POST /encounter, the order inside the encounter (POST /order fails, defect D1 of the REST acceptance tests).",
+   "Context for the request: a provider for the orderer, an encounter type, care setting \"Outpatient\" and order type \"Test Order\" of OpenMRS, order action NEW (the generated action \"X\" is not an OpenMRS action)."
+  ]
+ },
+ {
+  "tc": "TC-OM-53",
+  "rule": "C03-OSU-R2",
+  "dmn_rule_id": "Decision_OrderScheduledDateUrgencyConsistency_Rule_2",
+  "decision": "Order Scheduled Date Urgency Consistency",
+  "rule_n": 2,
+  "family": "OSU",
+  "condition": "Scheduled Date Set = true AND Urgency != \"ON_SCHEDULED_DATE\"",
+  "output": "scheduledDateUrgencyValid = false, reasonCode = \"Order.error.urgencyNotOnScheduledDate\"",
+  "db": "P08",
+  "subject": "order_id=28000001",
+  "inputs": {
+   "scheduledDateSet": true,
+   "urgency": "1"
+  },
+  "status": "to run",
+  "screen": "api_order",
+  "group": "P08/api_order/28000001",
+  "api": true,
+  "target": {
+   "patient": 524,
+   "concept": 506,
+   "urgency": "ROUTINE",
+   "scheduled_day": 1,
+   "order_id": 28000001,
+   "patient_gen": 28000001
+  },
+  "records": [
+   "select order_id, urgency, scheduled_date, order_action, voided, date_created from orders where patient_id=524 order by order_id"
+  ],
+  "input_text": "Order 28000001 of patient P28000001: urgency ROUTINE, scheduled date the test day +1 (2026-12-17).",
+  "present": [
+   "Scheduled date should not be set when urgency is not set to on scheduled date"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "Front end: OpenMRS REST API (the legacy UI has no order screen; user decision 2026-12-16).",
+   "The order is sent with POST /encounter, the order inside the encounter (POST /order fails, defect D1 of the REST acceptance tests).",
+   "Context for the request: a provider for the orderer, an encounter type, care setting \"Outpatient\" and order type \"Test Order\" of OpenMRS, order action NEW (the generated action \"X\" is not an OpenMRS action).",
+   "Generated urgency \"1\" is written as ROUTINE (format conversion F7): OpenMRS knows only ROUTINE, STAT and ON_SCHEDULED_DATE; ROUTINE keeps the condition \"not ON_SCHEDULED_DATE\"."
+  ]
+ },
+ {
+  "tc": "TC-OM-54",
+  "rule": "C03-OSU-R3",
+  "dmn_rule_id": "Decision_OrderScheduledDateUrgencyConsistency_Rule_3",
+  "decision": "Order Scheduled Date Urgency Consistency",
+  "rule_n": 3,
+  "family": "OSU",
+  "condition": "Scheduled Date Set = false AND Urgency = \"ON_SCHEDULED_DATE\"",
+  "output": "scheduledDateUrgencyValid = false, reasonCode = \"Order.error.scheduledDateNullForOnScheduledDateUrgency\"",
+  "db": "P46",
+  "subject": "order_id=30000003",
+  "inputs": {
+   "scheduledDateSet": false,
+   "urgency": "ON_SCHEDULED_DATE"
+  },
+  "status": "to run",
+  "screen": "api_order",
+  "group": "P46/api_order/30000003",
+  "api": true,
+  "target": {
+   "patient": 526,
+   "concept": 506,
+   "urgency": "ON_SCHEDULED_DATE",
+   "scheduled_day": null,
+   "order_id": 30000003,
+   "patient_gen": 30000001
+  },
+  "records": [
+   "select order_id, urgency, scheduled_date, order_action, voided, date_created from orders where patient_id=526 order by order_id"
+  ],
+  "input_text": "Order 30000003 of patient P30000001: urgency ON_SCHEDULED_DATE, scheduled date none.",
+  "present": [
+   "Scheduled date is required when urgency is set to on scheduled date"
+  ],
+  "absent": [],
+  "reached": [],
+  "db_expect": [],
+  "context": [
+   "Front end: OpenMRS REST API (the legacy UI has no order screen; user decision 2026-12-16).",
+   "The order is sent with POST /encounter, the order inside the encounter (POST /order fails, defect D1 of the REST acceptance tests).",
+   "Context for the request: a provider for the orderer, an encounter type, care setting \"Outpatient\" and order type \"Test Order\" of OpenMRS, order action NEW (the generated action \"X\" is not an OpenMRS action)."
+  ]
+ },
+ {
+  "tc": "TC-OM-55",
+  "rule": "C03-OSU-R4",
+  "dmn_rule_id": "Decision_OrderScheduledDateUrgencyConsistency_Rule_4",
+  "decision": "Order Scheduled Date Urgency Consistency",
+  "rule_n": 4,
+  "family": "OSU",
+  "condition": "Scheduled Date Set = false AND Urgency != \"ON_SCHEDULED_DATE\"",
+  "output": "scheduledDateUrgencyValid = true, reasonCode = \"none\"",
+  "db": "P49",
+  "subject": "order_id=31000004",
+  "inputs": {
+   "scheduledDateSet": false,
+   "urgency": "1"
+  },
+  "status": "to run",
+  "screen": "api_order",
+  "group": "P49/api_order/31000004",
+  "api": true,
+  "target": {
+   "patient": 525,
+   "concept": 506,
+   "urgency": "ROUTINE",
+   "scheduled_day": null,
+   "order_id": 31000004,
+   "patient_gen": 31000001
+  },
+  "records": [
+   "select order_id, urgency, scheduled_date, order_action, voided, date_created from orders where patient_id=525 order by order_id"
+  ],
+  "input_text": "Order 31000004 of patient P31000001: urgency ROUTINE, scheduled date none.",
+  "present": [],
+  "absent": [
+   "Scheduled date should not be set when urgency is not set to on scheduled date",
+   "Scheduled date is required when urgency is set to on scheduled date"
+  ],
+  "reached": [
+   "Order created"
+  ],
+  "db_expect": [],
+  "context": [
+   "Front end: OpenMRS REST API (the legacy UI has no order screen; user decision 2026-12-16).",
+   "The order is sent with POST /encounter, the order inside the encounter (POST /order fails, defect D1 of the REST acceptance tests).",
+   "Context for the request: a provider for the orderer, an encounter type, care setting \"Outpatient\" and order type \"Test Order\" of OpenMRS, order action NEW (the generated action \"X\" is not an OpenMRS action).",
+   "Generated urgency \"1\" is written as ROUTINE (format conversion F7): OpenMRS knows only ROUTINE, STAT and ON_SCHEDULED_DATE; ROUTINE keeps the condition \"not ON_SCHEDULED_DATE\"."
+  ]
+ }
+]

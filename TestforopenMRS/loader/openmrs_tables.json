@@ -1,0 +1,5048 @@
+{
+"coltype": {
+"allergy": {
+"allergy_id": "int(11)",
+"patient_id": "int(11)",
+"severity_concept_id": "int(11)",
+"coded_allergen": "int(11)",
+"non_coded_allergen": "varchar(255)",
+"allergen_type": "varchar(50)",
+"comments": "varchar(1024)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"form_namespace_and_path": "varchar(255)",
+"encounter_id": "int(11)"
+},
+"allergy_reaction": {
+"allergy_reaction_id": "int(11)",
+"allergy_id": "int(11)",
+"reaction_concept_id": "int(11)",
+"reaction_non_coded": "varchar(255)",
+"uuid": "char(38)"
+},
+"care_setting": {
+"care_setting_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(255)",
+"care_setting_type": "varchar(50)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"clob_datatype_storage": {
+"id": "int(11)",
+"uuid": "char(38)",
+"value": "longtext"
+},
+"cohort": {
+"cohort_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1000)",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"cohort_member": {
+"cohort_id": "int(11)",
+"patient_id": "int(11)",
+"cohort_member_id": "int(11)",
+"start_date": "datetime",
+"end_date": "datetime",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"changed_by": "int(11)",
+"date_changed": "datetime"
+},
+"concept": {
+"concept_id": "int(11)",
+"retired": "tinyint(1)",
+"short_name": "varchar(255)",
+"description": "text",
+"form_text": "text",
+"datatype_id": "int(11)",
+"class_id": "int(11)",
+"is_set": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"version": "varchar(50)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"concept_answer": {
+"concept_answer_id": "int(11)",
+"concept_id": "int(11)",
+"answer_concept": "int(11)",
+"answer_drug": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"sort_weight": "double",
+"uuid": "char(38)"
+},
+"concept_attribute": {
+"concept_attribute_id": "int(11)",
+"concept_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"concept_attribute_type": {
+"concept_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"concept_class": {
+"concept_class_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"concept_complex": {
+"concept_id": "int(11)",
+"handler": "varchar(255)"
+},
+"concept_datatype": {
+"concept_datatype_id": "int(11)",
+"name": "varchar(255)",
+"hl7_abbreviation": "varchar(3)",
+"description": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"concept_description": {
+"concept_description_id": "int(11)",
+"concept_id": "int(11)",
+"description": "text",
+"locale": "varchar(50)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"concept_map_type": {
+"concept_map_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"is_hidden": "tinyint(1)",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"concept_name": {
+"concept_name_id": "int(11)",
+"concept_id": "int(11)",
+"name": "varchar(255)",
+"locale": "varchar(50)",
+"locale_preferred": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"concept_name_type": "varchar(50)",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"concept_name_tag": {
+"concept_name_tag_id": "int(11)",
+"tag": "varchar(50)",
+"description": "text",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"concept_name_tag_map": {
+"concept_name_id": "int(11)",
+"concept_name_tag_id": "int(11)"
+},
+"concept_numeric": {
+"concept_id": "int(11)",
+"hi_absolute": "double",
+"hi_critical": "double",
+"hi_normal": "double",
+"low_absolute": "double",
+"low_critical": "double",
+"low_normal": "double",
+"units": "varchar(50)",
+"allow_decimal": "tinyint(1)",
+"display_precision": "int(11)"
+},
+"concept_proposal": {
+"concept_proposal_id": "int(11)",
+"concept_id": "int(11)",
+"encounter_id": "int(11)",
+"original_text": "varchar(255)",
+"final_text": "varchar(255)",
+"obs_id": "int(11)",
+"obs_concept_id": "int(11)",
+"state": "varchar(32)",
+"comments": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"locale": "varchar(50)",
+"uuid": "char(38)"
+},
+"concept_proposal_tag_map": {
+"concept_proposal_id": "int(11)",
+"concept_name_tag_id": "int(11)"
+},
+"concept_reference_map": {
+"concept_map_id": "int(11)",
+"concept_reference_term_id": "int(11)",
+"concept_map_type_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"concept_id": "int(11)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"concept_reference_range": {
+"concept_reference_range_id": "int(11)",
+"concept_id": "int(11)",
+"criteria": "text",
+"hi_absolute": "double",
+"hi_critical": "double",
+"hi_normal": "double",
+"low_absolute": "double",
+"low_critical": "double",
+"low_normal": "double",
+"uuid": "char(38)"
+},
+"concept_reference_source": {
+"concept_source_id": "int(11)",
+"name": "varchar(50)",
+"description": "text",
+"hl7_code": "varchar(50)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"unique_id": "varchar(250)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"concept_reference_term": {
+"concept_reference_term_id": "int(11)",
+"concept_source_id": "int(11)",
+"name": "varchar(255)",
+"code": "varchar(255)",
+"version": "varchar(255)",
+"description": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"concept_reference_term_map": {
+"concept_reference_term_map_id": "int(11)",
+"term_a_id": "int(11)",
+"term_b_id": "int(11)",
+"a_is_to_b_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"concept_set": {
+"concept_set_id": "int(11)",
+"concept_id": "int(11)",
+"concept_set": "int(11)",
+"sort_weight": "double",
+"creator": "int(11)",
+"date_created": "datetime",
+"uuid": "char(38)"
+},
+"concept_state_conversion": {
+"concept_state_conversion_id": "int(11)",
+"concept_id": "int(11)",
+"program_workflow_id": "int(11)",
+"program_workflow_state_id": "int(11)",
+"uuid": "char(38)"
+},
+"concept_stop_word": {
+"concept_stop_word_id": "int(11)",
+"word": "varchar(50)",
+"locale": "varchar(50)",
+"uuid": "char(38)"
+},
+"conditions": {
+"condition_id": "int(11)",
+"additional_detail": "varchar(255)",
+"previous_version": "int(11)",
+"condition_coded": "int(11)",
+"condition_non_coded": "varchar(255)",
+"condition_coded_name": "int(11)",
+"clinical_status": "varchar(50)",
+"verification_status": "varchar(50)",
+"onset_date": "datetime",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "varchar(38)",
+"creator": "int(11)",
+"voided_by": "int(11)",
+"changed_by": "int(11)",
+"patient_id": "int(11)",
+"end_date": "datetime",
+"date_changed": "datetime",
+"encounter_id": "int(11)",
+"form_namespace_and_path": "varchar(255)"
+},
+"diagnosis_attribute": {
+"diagnosis_attribute_id": "int(11)",
+"diagnosis_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"diagnosis_attribute_type": {
+"diagnosis_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"drug": {
+"drug_id": "int(11)",
+"concept_id": "int(11)",
+"name": "varchar(255)",
+"combination": "tinyint(1)",
+"dosage_form": "int(11)",
+"maximum_daily_dose": "double",
+"minimum_daily_dose": "double",
+"route": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"strength": "varchar(255)",
+"dose_limit_units": "int(11)",
+"description": "varchar(255)"
+},
+"drug_ingredient": {
+"drug_id": "int(11)",
+"ingredient_id": "int(11)",
+"uuid": "char(38)",
+"strength": "double",
+"units": "int(11)"
+},
+"drug_order": {
+"order_id": "int(11)",
+"drug_inventory_id": "int(11)",
+"dose": "double",
+"as_needed": "tinyint(1)",
+"dosing_type": "varchar(255)",
+"quantity": "double",
+"as_needed_condition": "varchar(255)",
+"num_refills": "int(11)",
+"dosing_instructions": "text",
+"duration": "int(11)",
+"duration_units": "int(11)",
+"quantity_units": "int(11)",
+"route": "int(11)",
+"dose_units": "int(11)",
+"frequency": "int(11)",
+"brand_name": "varchar(255)",
+"dispense_as_written": "tinyint(1)",
+"drug_non_coded": "varchar(255)"
+},
+"drug_reference_map": {
+"drug_reference_map_id": "int(11)",
+"drug_id": "int(11)",
+"term_id": "int(11)",
+"concept_map_type": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"encounter": {
+"encounter_id": "int(11)",
+"encounter_type": "int(11)",
+"patient_id": "int(11)",
+"location_id": "int(11)",
+"form_id": "int(11)",
+"encounter_datetime": "datetime",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"visit_id": "int(11)",
+"uuid": "char(38)"
+},
+"encounter_diagnosis": {
+"diagnosis_id": "int(11)",
+"diagnosis_coded": "int(11)",
+"diagnosis_non_coded": "varchar(255)",
+"diagnosis_coded_name": "int(11)",
+"encounter_id": "int(11)",
+"patient_id": "int(11)",
+"condition_id": "int(11)",
+"certainty": "varchar(255)",
+"dx_rank": "int(11)",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"form_namespace_and_path": "varchar(255)"
+},
+"encounter_provider": {
+"encounter_provider_id": "int(11)",
+"encounter_id": "int(11)",
+"provider_id": "int(11)",
+"encounter_role_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"date_voided": "datetime",
+"voided_by": "int(11)",
+"void_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"encounter_role": {
+"encounter_role_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"encounter_type": {
+"encounter_type_id": "int(11)",
+"name": "varchar(50)",
+"description": "text",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"edit_privilege": "varchar(255)",
+"view_privilege": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime"
+},
+"field": {
+"field_id": "int(11)",
+"name": "varchar(255)",
+"description": "text",
+"field_type": "int(11)",
+"concept_id": "int(11)",
+"table_name": "varchar(50)",
+"attribute_name": "varchar(50)",
+"default_value": "text",
+"select_multiple": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"field_answer": {
+"field_id": "int(11)",
+"answer_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"uuid": "char(38)"
+},
+"field_type": {
+"field_type_id": "int(11)",
+"name": "varchar(50)",
+"description": "text",
+"is_set": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"uuid": "char(38)"
+},
+"form": {
+"form_id": "int(11)",
+"name": "varchar(255)",
+"version": "varchar(50)",
+"build": "int(11)",
+"published": "tinyint(1)",
+"xslt": "text",
+"template": "text",
+"description": "text",
+"encounter_type": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retired_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"form_field": {
+"form_field_id": "int(11)",
+"form_id": "int(11)",
+"field_id": "int(11)",
+"field_number": "int(11)",
+"field_part": "varchar(5)",
+"page_number": "int(11)",
+"parent_form_field": "int(11)",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"required": "tinyint(1)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"creator": "int(11)",
+"date_created": "datetime",
+"sort_weight": "float",
+"uuid": "char(38)"
+},
+"form_resource": {
+"form_resource_id": "int(11)",
+"form_id": "int(11)",
+"name": "varchar(255)",
+"value_reference": "text",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"global_property": {
+"property": "varchar(255)",
+"property_value": "text",
+"description": "text",
+"uuid": "char(38)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"view_privilege": "varchar(255)",
+"edit_privilege": "varchar(255)",
+"delete_privilege": "varchar(255)"
+},
+"hl7_in_archive": {
+"hl7_in_archive_id": "int(11)",
+"hl7_source": "int(11)",
+"hl7_source_key": "varchar(255)",
+"hl7_data": "text",
+"date_created": "datetime",
+"message_state": "int(11)",
+"uuid": "char(38)"
+},
+"hl7_in_error": {
+"hl7_in_error_id": "int(11)",
+"hl7_source": "int(11)",
+"hl7_source_key": "text",
+"hl7_data": "text",
+"error": "varchar(255)",
+"error_details": "mediumtext",
+"date_created": "datetime",
+"uuid": "char(38)"
+},
+"hl7_in_queue": {
+"hl7_in_queue_id": "int(11)",
+"hl7_source": "int(11)",
+"hl7_source_key": "text",
+"hl7_data": "text",
+"message_state": "int(11)",
+"date_processed": "datetime",
+"error_msg": "text",
+"date_created": "datetime",
+"uuid": "char(38)"
+},
+"hl7_source": {
+"hl7_source_id": "int(11)",
+"name": "varchar(255)",
+"description": "text",
+"creator": "int(11)",
+"date_created": "datetime",
+"uuid": "char(38)"
+},
+"jobrunr_backgroundjobservers": {
+"id": "char(36)",
+"workerPoolSize": "int(11)",
+"pollIntervalInSeconds": "int(11)",
+"firstHeartbeat": "datetime(6)",
+"lastHeartbeat": "datetime(6)",
+"running": "int(11)",
+"systemTotalMemory": "bigint(20)",
+"systemFreeMemory": "bigint(20)",
+"systemCpuLoad": "decimal(3,2)",
+"processMaxMemory": "bigint(20)",
+"processFreeMemory": "bigint(20)",
+"processAllocatedMemory": "bigint(20)",
+"processCpuLoad": "decimal(3,2)",
+"deleteSucceededJobsAfter": "varchar(32)",
+"permanentlyDeleteJobsAfter": "varchar(32)",
+"name": "varchar(128)"
+},
+"jobrunr_jobs": {
+"id": "char(36)",
+"version": "int(11)",
+"jobAsJson": "mediumtext",
+"jobSignature": "varchar(512)",
+"state": "varchar(36)",
+"createdAt": "datetime(6)",
+"updatedAt": "datetime(6)",
+"scheduledAt": "datetime(6)",
+"recurringJobId": "varchar(128)"
+},
+"jobrunr_jobs_stats": {
+"total": "decimal(42,0)",
+"awaiting": "decimal(42,0)",
+"scheduled": "decimal(42,0)",
+"enqueued": "decimal(42,0)",
+"processing": "decimal(42,0)",
+"processed": "decimal(42,0)",
+"failed": "decimal(42,0)",
+"succeeded": "decimal(42,0)",
+"allTimeSucceeded": "decimal(10,0)",
+"deleted": "decimal(42,0)",
+"nbrOfBackgroundJobServers": "bigint(21)",
+"nbrOfRecurringJobs": "bigint(21)"
+},
+"jobrunr_metadata": {
+"id": "varchar(156)",
+"name": "varchar(92)",
+"owner": "varchar(64)",
+"value": "text",
+"createdAt": "datetime(6)",
+"updatedAt": "datetime(6)"
+},
+"jobrunr_migrations": {
+"id": "char(36)",
+"script": "varchar(64)",
+"installedOn": "varchar(29)"
+},
+"jobrunr_recurring_jobs": {
+"id": "char(128)",
+"version": "int(11)",
+"jobAsJson": "text",
+"createdAt": "bigint(20)"
+},
+"liquibasechangelog": {
+"ID": "varchar(255)",
+"AUTHOR": "varchar(255)",
+"FILENAME": "varchar(255)",
+"DATEEXECUTED": "datetime",
+"ORDEREXECUTED": "int(11)",
+"EXECTYPE": "varchar(10)",
+"MD5SUM": "varchar(35)",
+"DESCRIPTION": "varchar(255)",
+"COMMENTS": "varchar(255)",
+"TAG": "varchar(255)",
+"LIQUIBASE": "varchar(20)",
+"CONTEXTS": "varchar(255)",
+"LABELS": "varchar(255)",
+"DEPLOYMENT_ID": "varchar(10)"
+},
+"liquibasechangeloglock": {
+"ID": "int(11)",
+"LOCKED": "tinyint(1)",
+"LOCKGRANTED": "datetime",
+"LOCKEDBY": "varchar(255)"
+},
+"location": {
+"location_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(255)",
+"address1": "varchar(255)",
+"address2": "varchar(255)",
+"city_village": "varchar(255)",
+"state_province": "varchar(255)",
+"postal_code": "varchar(50)",
+"country": "varchar(50)",
+"latitude": "varchar(50)",
+"longitude": "varchar(50)",
+"creator": "int(11)",
+"date_created": "datetime",
+"county_district": "varchar(255)",
+"address3": "varchar(255)",
+"address4": "varchar(255)",
+"address5": "varchar(255)",
+"address6": "varchar(255)",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"parent_location": "int(11)",
+"uuid": "char(38)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"address7": "varchar(255)",
+"address8": "varchar(255)",
+"address9": "varchar(255)",
+"address10": "varchar(255)",
+"address11": "varchar(255)",
+"address12": "varchar(255)",
+"address13": "varchar(255)",
+"address14": "varchar(255)",
+"address15": "varchar(255)",
+"location_type_concept_id": "int(11)"
+},
+"location_attribute": {
+"location_attribute_id": "int(11)",
+"location_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"location_attribute_type": {
+"location_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"location_tag": {
+"location_tag_id": "int(11)",
+"name": "varchar(50)",
+"description": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"changed_by": "int(11)",
+"date_changed": "datetime"
+},
+"location_tag_map": {
+"location_id": "int(11)",
+"location_tag_id": "int(11)"
+},
+"medication_dispense": {
+"medication_dispense_id": "int(11)",
+"uuid": "char(38)",
+"patient_id": "int(11)",
+"encounter_id": "int(11)",
+"concept": "int(11)",
+"drug_id": "int(11)",
+"location_id": "int(11)",
+"dispenser": "int(11)",
+"drug_order_id": "int(11)",
+"status": "int(11)",
+"status_reason": "int(11)",
+"type": "int(11)",
+"quantity": "double",
+"quantity_units": "int(11)",
+"dose": "double",
+"dose_units": "int(11)",
+"route": "int(11)",
+"frequency": "int(11)",
+"as_needed": "tinyint(1)",
+"dosing_instructions": "text",
+"date_prepared": "datetime",
+"date_handed_over": "datetime",
+"was_substituted": "tinyint(1)",
+"substitution_type": "int(11)",
+"substitution_reason": "int(11)",
+"form_namespace_and_path": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"note": {
+"note_id": "int(11)",
+"note_type": "varchar(50)",
+"patient_id": "int(11)",
+"obs_id": "int(11)",
+"encounter_id": "int(11)",
+"text": "text",
+"priority": "int(11)",
+"parent": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"notification_alert": {
+"alert_id": "int(11)",
+"text": "varchar(512)",
+"satisfied_by_any": "tinyint(1)",
+"alert_read": "tinyint(1)",
+"date_to_expire": "datetime",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"notification_alert_recipient": {
+"alert_id": "int(11)",
+"user_id": "int(11)",
+"alert_read": "tinyint(1)",
+"date_changed": "timestamp",
+"uuid": "char(38)"
+},
+"notification_template": {
+"template_id": "int(11)",
+"name": "varchar(50)",
+"template": "text",
+"subject": "varchar(100)",
+"sender": "varchar(255)",
+"recipients": "varchar(512)",
+"ordinal": "int(11)",
+"uuid": "char(38)"
+},
+"obs": {
+"obs_id": "int(11)",
+"person_id": "int(11)",
+"concept_id": "int(11)",
+"encounter_id": "int(11)",
+"order_id": "int(11)",
+"obs_datetime": "datetime",
+"location_id": "int(11)",
+"obs_group_id": "int(11)",
+"accession_number": "varchar(255)",
+"value_group_id": "int(11)",
+"value_coded": "int(11)",
+"value_coded_name_id": "int(11)",
+"value_drug": "int(11)",
+"value_datetime": "datetime",
+"value_numeric": "double",
+"value_modifier": "varchar(2)",
+"value_text": "text",
+"value_complex": "varchar(1000)",
+"comments": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"previous_version": "int(11)",
+"form_namespace_and_path": "varchar(255)",
+"status": "varchar(16)",
+"interpretation": "varchar(32)"
+},
+"obs_reference_range": {
+"obs_reference_range_id": "int(11)",
+"obs_id": "int(11)",
+"hi_absolute": "double",
+"hi_critical": "double",
+"hi_normal": "double",
+"low_absolute": "double",
+"low_critical": "double",
+"low_normal": "double",
+"uuid": "char(38)"
+},
+"orders": {
+"order_id": "int(11)",
+"order_type_id": "int(11)",
+"concept_id": "int(11)",
+"orderer": "int(11)",
+"encounter_id": "int(11)",
+"instructions": "text",
+"date_activated": "datetime",
+"auto_expire_date": "datetime",
+"date_stopped": "datetime",
+"order_reason": "int(11)",
+"order_reason_non_coded": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"patient_id": "int(11)",
+"accession_number": "varchar(255)",
+"uuid": "char(38)",
+"urgency": "varchar(50)",
+"order_number": "varchar(50)",
+"previous_order_id": "int(11)",
+"order_action": "varchar(50)",
+"comment_to_fulfiller": "varchar(1024)",
+"care_setting": "int(11)",
+"scheduled_date": "datetime",
+"order_group_id": "int(11)",
+"sort_weight": "double",
+"fulfiller_comment": "varchar(1024)",
+"fulfiller_status": "varchar(50)",
+"form_namespace_and_path": "varchar(255)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"order_attribute": {
+"order_attribute_id": "int(11)",
+"order_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"order_attribute_type": {
+"order_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"order_frequency": {
+"order_frequency_id": "int(11)",
+"concept_id": "int(11)",
+"frequency_per_day": "double",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"order_group": {
+"order_group_id": "int(11)",
+"order_set_id": "int(11)",
+"patient_id": "int(11)",
+"encounter_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)",
+"order_group_reason": "int(11)",
+"parent_order_group": "int(11)",
+"previous_order_group": "int(11)"
+},
+"order_group_attribute": {
+"order_group_attribute_id": "int(11)",
+"order_group_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"order_group_attribute_type": {
+"order_group_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"order_set": {
+"order_set_id": "int(11)",
+"operator": "varchar(50)",
+"name": "varchar(255)",
+"description": "varchar(1000)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)",
+"category": "int(11)"
+},
+"order_set_attribute": {
+"order_set_attribute_id": "int(11)",
+"order_set_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"order_set_attribute_type": {
+"order_set_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"order_set_member": {
+"order_set_member_id": "int(11)",
+"order_type": "int(11)",
+"order_template": "text",
+"order_template_type": "varchar(1024)",
+"order_set_id": "int(11)",
+"sequence_number": "int(11)",
+"concept_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"order_type": {
+"order_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "text",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"java_class_name": "varchar(255)",
+"parent": "int(11)",
+"changed_by": "int(11)",
+"date_changed": "datetime"
+},
+"order_type_class_map": {
+"order_type_id": "int(11)",
+"concept_class_id": "int(11)"
+},
+"outbox_event": {
+"id": "int(11)",
+"uuid": "char(38)",
+"event_type": "varchar(255)",
+"payload": "mediumtext",
+"status": "varchar(50)",
+"error_count": "int(11)",
+"error_message": "varchar(1024)",
+"completed_listeners": "mediumtext",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime"
+},
+"patient": {
+"patient_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"allergy_status": "varchar(50)"
+},
+"patient_identifier": {
+"patient_identifier_id": "int(11)",
+"patient_id": "int(11)",
+"identifier": "varchar(50)",
+"identifier_type": "int(11)",
+"preferred": "tinyint(1)",
+"location_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"patient_program_id": "int(11)"
+},
+"patient_identifier_type": {
+"patient_identifier_type_id": "int(11)",
+"name": "varchar(50)",
+"description": "text",
+"format": "varchar(255)",
+"check_digit": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"required": "tinyint(1)",
+"format_description": "varchar(255)",
+"validator": "varchar(200)",
+"location_behavior": "varchar(50)",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"uniqueness_behavior": "varchar(50)",
+"date_changed": "datetime",
+"changed_by": "int(11)"
+},
+"patient_program": {
+"patient_program_id": "int(11)",
+"patient_id": "int(11)",
+"program_id": "int(11)",
+"date_enrolled": "datetime",
+"date_completed": "datetime",
+"location_id": "int(11)",
+"outcome_concept_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"patient_program_attribute": {
+"patient_program_attribute_id": "int(11)",
+"patient_program_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"patient_state": {
+"patient_state_id": "int(11)",
+"patient_program_id": "int(11)",
+"state": "int(11)",
+"start_date": "date",
+"end_date": "date",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"form_namespace_and_path": "varchar(255)",
+"encounter_id": "int(11)"
+},
+"person": {
+"person_id": "int(11)",
+"gender": "varchar(50)",
+"birthdate": "date",
+"birthdate_estimated": "tinyint(1)",
+"dead": "tinyint(1)",
+"death_date": "datetime",
+"cause_of_death": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)",
+"deathdate_estimated": "tinyint(1)",
+"birthtime": "time",
+"cause_of_death_non_coded": "varchar(255)"
+},
+"person_address": {
+"person_address_id": "int(11)",
+"person_id": "int(11)",
+"preferred": "tinyint(1)",
+"address1": "varchar(255)",
+"address2": "varchar(255)",
+"city_village": "varchar(255)",
+"state_province": "varchar(255)",
+"postal_code": "varchar(50)",
+"country": "varchar(50)",
+"latitude": "varchar(50)",
+"longitude": "varchar(50)",
+"start_date": "datetime",
+"end_date": "datetime",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"county_district": "varchar(255)",
+"address3": "varchar(255)",
+"address4": "varchar(255)",
+"address5": "varchar(255)",
+"address6": "varchar(255)",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"uuid": "char(38)",
+"address7": "varchar(255)",
+"address8": "varchar(255)",
+"address9": "varchar(255)",
+"address10": "varchar(255)",
+"address11": "varchar(255)",
+"address12": "varchar(255)",
+"address13": "varchar(255)",
+"address14": "varchar(255)",
+"address15": "varchar(255)"
+},
+"person_attribute": {
+"person_attribute_id": "int(11)",
+"person_id": "int(11)",
+"value": "varchar(50)",
+"person_attribute_type_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"person_attribute_type": {
+"person_attribute_type_id": "int(11)",
+"name": "varchar(50)",
+"description": "text",
+"format": "varchar(50)",
+"foreign_key": "int(11)",
+"searchable": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"edit_privilege": "varchar(255)",
+"sort_weight": "double",
+"uuid": "char(38)"
+},
+"person_merge_log": {
+"person_merge_log_id": "int(11)",
+"winner_person_id": "int(11)",
+"loser_person_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"merged_data": "text",
+"uuid": "char(38)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"person_name": {
+"person_name_id": "int(11)",
+"preferred": "tinyint(1)",
+"person_id": "int(11)",
+"prefix": "varchar(50)",
+"given_name": "varchar(50)",
+"middle_name": "varchar(50)",
+"family_name_prefix": "varchar(50)",
+"family_name": "varchar(50)",
+"family_name2": "varchar(50)",
+"family_name_suffix": "varchar(50)",
+"degree": "varchar(50)",
+"creator": "int(11)",
+"date_created": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"privilege": {
+"privilege": "varchar(255)",
+"description": "text",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"date_created": "datetime",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"retired": "tinyint(1)",
+"creator": "int(11)",
+"retired_by": "int(11)",
+"changed_by": "int(11)",
+"name": "varchar(255)"
+},
+"program": {
+"program_id": "int(11)",
+"concept_id": "int(11)",
+"outcomes_concept_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"name": "varchar(50)",
+"description": "text",
+"uuid": "char(38)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"retired_by": "int(11)"
+},
+"program_attribute_type": {
+"program_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"program_workflow": {
+"program_workflow_id": "int(11)",
+"program_id": "int(11)",
+"concept_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)"
+},
+"program_workflow_state": {
+"program_workflow_state_id": "int(11)",
+"program_workflow_id": "int(11)",
+"concept_id": "int(11)",
+"initial": "tinyint(1)",
+"terminal": "tinyint(1)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"uuid": "char(38)",
+"date_retired": "datetime",
+"name": "varchar(255)",
+"retire_reason": "varchar(255)",
+"retired_by": "int(11)",
+"description": "varchar(255)"
+},
+"provider": {
+"provider_id": "int(11)",
+"person_id": "int(11)",
+"name": "varchar(255)",
+"identifier": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"role_id": "int(11)",
+"speciality_id": "int(11)",
+"provider_role_id": "int(11)",
+"description": "varchar(255)"
+},
+"provider_attribute": {
+"provider_attribute_id": "int(11)",
+"provider_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"provider_attribute_type": {
+"provider_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"provider_role": {
+"provider_role_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1000)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"referral_order": {
+"order_id": "int(11)",
+"specimen_source": "int(11)",
+"laterality": "varchar(20)",
+"clinical_history": "text",
+"frequency": "int(11)",
+"number_of_repeats": "int(11)",
+"location": "int(11)"
+},
+"relationship": {
+"relationship_id": "int(11)",
+"person_a": "int(11)",
+"relationship": "int(11)",
+"person_b": "int(11)",
+"start_date": "datetime",
+"end_date": "datetime",
+"creator": "int(11)",
+"date_created": "datetime",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"relationship_type": {
+"relationship_type_id": "int(11)",
+"a_is_to_b": "varchar(50)",
+"b_is_to_a": "varchar(50)",
+"preferred": "tinyint(1)",
+"weight": "int(11)",
+"description": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"name": "varchar(255)"
+},
+"report_object": {
+"report_object_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1000)",
+"report_object_type": "varchar(255)",
+"report_object_sub_type": "varchar(255)",
+"xml_data": "text",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"report_schema_xml": {
+"report_schema_id": "int(11)",
+"name": "varchar(255)",
+"description": "text",
+"xml_data": "text",
+"uuid": "char(38)"
+},
+"role": {
+"role": "varchar(50)",
+"description": "varchar(255)",
+"uuid": "char(38)"
+},
+"role_privilege": {
+"role": "varchar(50)",
+"privilege": "varchar(255)"
+},
+"role_role": {
+"parent_role": "varchar(50)",
+"child_role": "varchar(50)"
+},
+"scheduler_task_config": {
+"task_config_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"schedulable_class": "text",
+"start_time": "datetime",
+"start_time_pattern": "varchar(50)",
+"repeat_interval": "int(11)",
+"start_on_startup": "tinyint(1)",
+"started": "tinyint(1)",
+"created_by": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"last_execution_time": "datetime",
+"uuid": "char(38)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"retired": "tinyint(1)",
+"creator": "int(11)",
+"retired_by": "int(11)"
+},
+"scheduler_task_config_property": {
+"task_config_property_id": "int(11)",
+"name": "varchar(255)",
+"value": "text",
+"task_config_id": "int(11)"
+},
+"serialized_object": {
+"serialized_object_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(5000)",
+"type": "varchar(255)",
+"subtype": "varchar(255)",
+"serialization_class": "varchar(255)",
+"serialized_data": "mediumtext",
+"date_created": "datetime",
+"creator": "int(11)",
+"date_changed": "datetime",
+"changed_by": "int(11)",
+"retired": "tinyint(1)",
+"date_retired": "datetime",
+"retired_by": "int(11)",
+"retire_reason": "varchar(1000)",
+"uuid": "char(38)"
+},
+"shedlock": {
+"name": "varchar(64)",
+"lock_until": "timestamp",
+"locked_at": "timestamp",
+"locked_by": "varchar(255)"
+},
+"test_order": {
+"order_id": "int(11)",
+"specimen_source": "int(11)",
+"laterality": "varchar(20)",
+"clinical_history": "text",
+"frequency": "int(11)",
+"number_of_repeats": "int(11)",
+"location": "int(11)"
+},
+"users": {
+"user_id": "int(11)",
+"system_id": "varchar(50)",
+"username": "varchar(50)",
+"password": "varchar(128)",
+"salt": "varchar(128)",
+"secret_question": "varchar(255)",
+"secret_answer": "varchar(255)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"person_id": "int(11)",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)",
+"activation_key": "varchar(255)",
+"email": "varchar(255)"
+},
+"user_property": {
+"user_id": "int(11)",
+"property": "varchar(255)",
+"property_value": "longtext"
+},
+"user_role": {
+"user_id": "int(11)",
+"role": "varchar(50)"
+},
+"visit": {
+"visit_id": "int(11)",
+"patient_id": "int(11)",
+"visit_type_id": "int(11)",
+"date_started": "datetime",
+"date_stopped": "datetime",
+"indication_concept_id": "int(11)",
+"location_id": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"visit_attribute": {
+"visit_attribute_id": "int(11)",
+"visit_id": "int(11)",
+"attribute_type_id": "int(11)",
+"value_reference": "text",
+"uuid": "char(38)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"voided": "tinyint(1)",
+"voided_by": "int(11)",
+"date_voided": "datetime",
+"void_reason": "varchar(255)"
+},
+"visit_attribute_type": {
+"visit_attribute_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"datatype": "varchar(255)",
+"datatype_config": "text",
+"preferred_handler": "varchar(255)",
+"handler_config": "text",
+"min_occurs": "int(11)",
+"max_occurs": "int(11)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+},
+"visit_type": {
+"visit_type_id": "int(11)",
+"name": "varchar(255)",
+"description": "varchar(1024)",
+"creator": "int(11)",
+"date_created": "datetime",
+"changed_by": "int(11)",
+"date_changed": "datetime",
+"retired": "tinyint(1)",
+"retired_by": "int(11)",
+"date_retired": "datetime",
+"retire_reason": "varchar(255)",
+"uuid": "char(38)"
+}
+},
+"nullable": {
+"allergy": {
+"allergy_id": false,
+"patient_id": false,
+"severity_concept_id": true,
+"coded_allergen": false,
+"non_coded_allergen": true,
+"allergen_type": false,
+"comments": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": true,
+"form_namespace_and_path": true,
+"encounter_id": true
+},
+"allergy_reaction": {
+"allergy_reaction_id": false,
+"allergy_id": false,
+"reaction_concept_id": false,
+"reaction_non_coded": true,
+"uuid": true
+},
+"care_setting": {
+"care_setting_id": false,
+"name": false,
+"description": true,
+"care_setting_type": false,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"clob_datatype_storage": {
+"id": false,
+"uuid": false,
+"value": false
+},
+"cohort": {
+"cohort_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"cohort_member": {
+"cohort_id": false,
+"patient_id": false,
+"cohort_member_id": false,
+"start_date": true,
+"end_date": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"changed_by": true,
+"date_changed": true
+},
+"concept": {
+"concept_id": false,
+"retired": false,
+"short_name": true,
+"description": true,
+"form_text": true,
+"datatype_id": false,
+"class_id": false,
+"is_set": false,
+"creator": false,
+"date_created": false,
+"version": true,
+"changed_by": true,
+"date_changed": true,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"concept_answer": {
+"concept_answer_id": false,
+"concept_id": false,
+"answer_concept": true,
+"answer_drug": true,
+"creator": false,
+"date_created": false,
+"sort_weight": true,
+"uuid": false
+},
+"concept_attribute": {
+"concept_attribute_id": false,
+"concept_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"concept_attribute_type": {
+"concept_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"concept_class": {
+"concept_class_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"date_changed": true,
+"changed_by": true
+},
+"concept_complex": {
+"concept_id": false,
+"handler": true
+},
+"concept_datatype": {
+"concept_datatype_id": false,
+"name": false,
+"hl7_abbreviation": true,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"date_changed": true,
+"changed_by": true
+},
+"concept_description": {
+"concept_description_id": false,
+"concept_id": false,
+"description": false,
+"locale": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"concept_map_type": {
+"concept_map_type_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"is_hidden": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"concept_name": {
+"concept_name_id": false,
+"concept_id": true,
+"name": false,
+"locale": false,
+"locale_preferred": true,
+"creator": false,
+"date_created": false,
+"concept_name_type": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"date_changed": true,
+"changed_by": true
+},
+"concept_name_tag": {
+"concept_name_tag_id": false,
+"tag": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"date_changed": true,
+"changed_by": true
+},
+"concept_name_tag_map": {
+"concept_name_id": false,
+"concept_name_tag_id": false
+},
+"concept_numeric": {
+"concept_id": false,
+"hi_absolute": true,
+"hi_critical": true,
+"hi_normal": true,
+"low_absolute": true,
+"low_critical": true,
+"low_normal": true,
+"units": true,
+"allow_decimal": true,
+"display_precision": true
+},
+"concept_proposal": {
+"concept_proposal_id": false,
+"concept_id": true,
+"encounter_id": true,
+"original_text": false,
+"final_text": true,
+"obs_id": true,
+"obs_concept_id": true,
+"state": false,
+"comments": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"locale": false,
+"uuid": false
+},
+"concept_proposal_tag_map": {
+"concept_proposal_id": false,
+"concept_name_tag_id": false
+},
+"concept_reference_map": {
+"concept_map_id": false,
+"concept_reference_term_id": false,
+"concept_map_type_id": false,
+"creator": false,
+"date_created": false,
+"concept_id": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"concept_reference_range": {
+"concept_reference_range_id": false,
+"concept_id": false,
+"criteria": true,
+"hi_absolute": true,
+"hi_critical": true,
+"hi_normal": true,
+"low_absolute": true,
+"low_critical": true,
+"low_normal": true,
+"uuid": false
+},
+"concept_reference_source": {
+"concept_source_id": false,
+"name": false,
+"description": false,
+"hl7_code": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"unique_id": true,
+"date_changed": true,
+"changed_by": true
+},
+"concept_reference_term": {
+"concept_reference_term_id": false,
+"concept_source_id": false,
+"name": true,
+"code": false,
+"version": true,
+"description": true,
+"creator": false,
+"date_created": false,
+"date_changed": true,
+"changed_by": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"concept_reference_term_map": {
+"concept_reference_term_map_id": false,
+"term_a_id": false,
+"term_b_id": false,
+"a_is_to_b_id": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"concept_set": {
+"concept_set_id": false,
+"concept_id": false,
+"concept_set": false,
+"sort_weight": true,
+"creator": false,
+"date_created": false,
+"uuid": false
+},
+"concept_state_conversion": {
+"concept_state_conversion_id": false,
+"concept_id": true,
+"program_workflow_id": true,
+"program_workflow_state_id": true,
+"uuid": false
+},
+"concept_stop_word": {
+"concept_stop_word_id": false,
+"word": false,
+"locale": true,
+"uuid": false
+},
+"conditions": {
+"condition_id": false,
+"additional_detail": true,
+"previous_version": true,
+"condition_coded": true,
+"condition_non_coded": true,
+"condition_coded_name": true,
+"clinical_status": false,
+"verification_status": true,
+"onset_date": true,
+"date_created": false,
+"voided": false,
+"date_voided": true,
+"void_reason": true,
+"uuid": true,
+"creator": false,
+"voided_by": true,
+"changed_by": true,
+"patient_id": false,
+"end_date": true,
+"date_changed": true,
+"encounter_id": true,
+"form_namespace_and_path": true
+},
+"diagnosis_attribute": {
+"diagnosis_attribute_id": false,
+"diagnosis_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"diagnosis_attribute_type": {
+"diagnosis_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"drug": {
+"drug_id": false,
+"concept_id": false,
+"name": true,
+"combination": false,
+"dosage_form": true,
+"maximum_daily_dose": true,
+"minimum_daily_dose": true,
+"route": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"changed_by": true,
+"date_changed": true,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"strength": true,
+"dose_limit_units": true,
+"description": true
+},
+"drug_ingredient": {
+"drug_id": false,
+"ingredient_id": false,
+"uuid": false,
+"strength": true,
+"units": true
+},
+"drug_order": {
+"order_id": false,
+"drug_inventory_id": true,
+"dose": true,
+"as_needed": true,
+"dosing_type": true,
+"quantity": true,
+"as_needed_condition": true,
+"num_refills": true,
+"dosing_instructions": true,
+"duration": true,
+"duration_units": true,
+"quantity_units": true,
+"route": true,
+"dose_units": true,
+"frequency": true,
+"brand_name": true,
+"dispense_as_written": false,
+"drug_non_coded": true
+},
+"drug_reference_map": {
+"drug_reference_map_id": false,
+"drug_id": false,
+"term_id": false,
+"concept_map_type": false,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"encounter": {
+"encounter_id": false,
+"encounter_type": false,
+"patient_id": false,
+"location_id": true,
+"form_id": true,
+"encounter_datetime": false,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"changed_by": true,
+"date_changed": true,
+"visit_id": true,
+"uuid": false
+},
+"encounter_diagnosis": {
+"diagnosis_id": false,
+"diagnosis_coded": true,
+"diagnosis_non_coded": true,
+"diagnosis_coded_name": true,
+"encounter_id": false,
+"patient_id": false,
+"condition_id": true,
+"certainty": false,
+"dx_rank": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"form_namespace_and_path": true
+},
+"encounter_provider": {
+"encounter_provider_id": false,
+"encounter_id": false,
+"provider_id": false,
+"encounter_role_id": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"date_voided": true,
+"voided_by": true,
+"void_reason": true,
+"uuid": false
+},
+"encounter_role": {
+"encounter_role_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"encounter_type": {
+"encounter_type_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"edit_privilege": true,
+"view_privilege": true,
+"changed_by": true,
+"date_changed": true
+},
+"field": {
+"field_id": false,
+"name": false,
+"description": true,
+"field_type": true,
+"concept_id": true,
+"table_name": true,
+"attribute_name": true,
+"default_value": true,
+"select_multiple": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"field_answer": {
+"field_id": false,
+"answer_id": false,
+"creator": false,
+"date_created": false,
+"uuid": false
+},
+"field_type": {
+"field_type_id": false,
+"name": true,
+"description": true,
+"is_set": false,
+"creator": false,
+"date_created": false,
+"uuid": false
+},
+"form": {
+"form_id": false,
+"name": false,
+"version": false,
+"build": true,
+"published": false,
+"xslt": true,
+"template": true,
+"description": true,
+"encounter_type": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retired_reason": true,
+"uuid": false
+},
+"form_field": {
+"form_field_id": false,
+"form_id": false,
+"field_id": false,
+"field_number": true,
+"field_part": true,
+"page_number": true,
+"parent_form_field": true,
+"min_occurs": true,
+"max_occurs": true,
+"required": false,
+"changed_by": true,
+"date_changed": true,
+"creator": false,
+"date_created": false,
+"sort_weight": true,
+"uuid": false
+},
+"form_resource": {
+"form_resource_id": false,
+"form_id": false,
+"name": false,
+"value_reference": false,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"uuid": false,
+"date_changed": true,
+"changed_by": true
+},
+"global_property": {
+"property": false,
+"property_value": true,
+"description": true,
+"uuid": false,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"date_changed": true,
+"changed_by": true,
+"view_privilege": true,
+"edit_privilege": true,
+"delete_privilege": true
+},
+"hl7_in_archive": {
+"hl7_in_archive_id": false,
+"hl7_source": false,
+"hl7_source_key": true,
+"hl7_data": false,
+"date_created": false,
+"message_state": true,
+"uuid": false
+},
+"hl7_in_error": {
+"hl7_in_error_id": false,
+"hl7_source": false,
+"hl7_source_key": true,
+"hl7_data": false,
+"error": false,
+"error_details": true,
+"date_created": false,
+"uuid": false
+},
+"hl7_in_queue": {
+"hl7_in_queue_id": false,
+"hl7_source": false,
+"hl7_source_key": true,
+"hl7_data": false,
+"message_state": false,
+"date_processed": true,
+"error_msg": true,
+"date_created": true,
+"uuid": false
+},
+"hl7_source": {
+"hl7_source_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"uuid": false
+},
+"jobrunr_backgroundjobservers": {
+"id": false,
+"workerPoolSize": false,
+"pollIntervalInSeconds": false,
+"firstHeartbeat": false,
+"lastHeartbeat": false,
+"running": false,
+"systemTotalMemory": false,
+"systemFreeMemory": false,
+"systemCpuLoad": false,
+"processMaxMemory": false,
+"processFreeMemory": false,
+"processAllocatedMemory": false,
+"processCpuLoad": false,
+"deleteSucceededJobsAfter": true,
+"permanentlyDeleteJobsAfter": true,
+"name": true
+},
+"jobrunr_jobs": {
+"id": false,
+"version": false,
+"jobAsJson": true,
+"jobSignature": false,
+"state": false,
+"createdAt": false,
+"updatedAt": false,
+"scheduledAt": true,
+"recurringJobId": true
+},
+"jobrunr_jobs_stats": {
+"total": false,
+"awaiting": false,
+"scheduled": false,
+"enqueued": false,
+"processing": false,
+"processed": false,
+"failed": false,
+"succeeded": false,
+"allTimeSucceeded": false,
+"deleted": false,
+"nbrOfBackgroundJobServers": true,
+"nbrOfRecurringJobs": true
+},
+"jobrunr_metadata": {
+"id": false,
+"name": false,
+"owner": false,
+"value": false,
+"createdAt": false,
+"updatedAt": false
+},
+"jobrunr_migrations": {
+"id": false,
+"script": false,
+"installedOn": false
+},
+"jobrunr_recurring_jobs": {
+"id": false,
+"version": false,
+"jobAsJson": false,
+"createdAt": false
+},
+"liquibasechangelog": {
+"ID": false,
+"AUTHOR": false,
+"FILENAME": false,
+"DATEEXECUTED": false,
+"ORDEREXECUTED": false,
+"EXECTYPE": false,
+"MD5SUM": true,
+"DESCRIPTION": true,
+"COMMENTS": true,
+"TAG": true,
+"LIQUIBASE": true,
+"CONTEXTS": true,
+"LABELS": true,
+"DEPLOYMENT_ID": true
+},
+"liquibasechangeloglock": {
+"ID": false,
+"LOCKED": false,
+"LOCKGRANTED": true,
+"LOCKEDBY": true
+},
+"location": {
+"location_id": false,
+"name": false,
+"description": true,
+"address1": true,
+"address2": true,
+"city_village": true,
+"state_province": true,
+"postal_code": true,
+"country": true,
+"latitude": true,
+"longitude": true,
+"creator": false,
+"date_created": false,
+"county_district": true,
+"address3": true,
+"address4": true,
+"address5": true,
+"address6": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"parent_location": true,
+"uuid": false,
+"changed_by": true,
+"date_changed": true,
+"address7": true,
+"address8": true,
+"address9": true,
+"address10": true,
+"address11": true,
+"address12": true,
+"address13": true,
+"address14": true,
+"address15": true,
+"location_type_concept_id": true
+},
+"location_attribute": {
+"location_attribute_id": false,
+"location_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"location_attribute_type": {
+"location_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"location_tag": {
+"location_tag_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"changed_by": true,
+"date_changed": true
+},
+"location_tag_map": {
+"location_id": false,
+"location_tag_id": false
+},
+"medication_dispense": {
+"medication_dispense_id": false,
+"uuid": false,
+"patient_id": false,
+"encounter_id": true,
+"concept": false,
+"drug_id": true,
+"location_id": true,
+"dispenser": true,
+"drug_order_id": true,
+"status": false,
+"status_reason": true,
+"type": true,
+"quantity": true,
+"quantity_units": true,
+"dose": true,
+"dose_units": true,
+"route": true,
+"frequency": true,
+"as_needed": true,
+"dosing_instructions": true,
+"date_prepared": true,
+"date_handed_over": true,
+"was_substituted": true,
+"substitution_type": true,
+"substitution_reason": true,
+"form_namespace_and_path": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"note": {
+"note_id": false,
+"note_type": true,
+"patient_id": true,
+"obs_id": true,
+"encounter_id": true,
+"text": false,
+"priority": true,
+"parent": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"notification_alert": {
+"alert_id": false,
+"text": false,
+"satisfied_by_any": false,
+"alert_read": false,
+"date_to_expire": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"notification_alert_recipient": {
+"alert_id": false,
+"user_id": false,
+"alert_read": false,
+"date_changed": false,
+"uuid": false
+},
+"notification_template": {
+"template_id": false,
+"name": true,
+"template": true,
+"subject": true,
+"sender": true,
+"recipients": true,
+"ordinal": true,
+"uuid": false
+},
+"obs": {
+"obs_id": false,
+"person_id": false,
+"concept_id": false,
+"encounter_id": true,
+"order_id": true,
+"obs_datetime": false,
+"location_id": true,
+"obs_group_id": true,
+"accession_number": true,
+"value_group_id": true,
+"value_coded": true,
+"value_coded_name_id": true,
+"value_drug": true,
+"value_datetime": true,
+"value_numeric": true,
+"value_modifier": true,
+"value_text": true,
+"value_complex": true,
+"comments": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"previous_version": true,
+"form_namespace_and_path": true,
+"status": false,
+"interpretation": true
+},
+"obs_reference_range": {
+"obs_reference_range_id": false,
+"obs_id": false,
+"hi_absolute": true,
+"hi_critical": true,
+"hi_normal": true,
+"low_absolute": true,
+"low_critical": true,
+"low_normal": true,
+"uuid": true
+},
+"orders": {
+"order_id": false,
+"order_type_id": false,
+"concept_id": false,
+"orderer": false,
+"encounter_id": false,
+"instructions": true,
+"date_activated": true,
+"auto_expire_date": true,
+"date_stopped": true,
+"order_reason": true,
+"order_reason_non_coded": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"patient_id": false,
+"accession_number": true,
+"uuid": false,
+"urgency": false,
+"order_number": false,
+"previous_order_id": true,
+"order_action": false,
+"comment_to_fulfiller": true,
+"care_setting": false,
+"scheduled_date": true,
+"order_group_id": true,
+"sort_weight": true,
+"fulfiller_comment": true,
+"fulfiller_status": true,
+"form_namespace_and_path": true,
+"date_changed": true,
+"changed_by": true
+},
+"order_attribute": {
+"order_attribute_id": false,
+"order_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"order_attribute_type": {
+"order_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"order_frequency": {
+"order_frequency_id": false,
+"concept_id": false,
+"frequency_per_day": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"order_group": {
+"order_group_id": false,
+"order_set_id": true,
+"patient_id": false,
+"encounter_id": false,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false,
+"order_group_reason": true,
+"parent_order_group": true,
+"previous_order_group": true
+},
+"order_group_attribute": {
+"order_group_attribute_id": false,
+"order_group_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"order_group_attribute_type": {
+"order_group_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"order_set": {
+"order_set_id": false,
+"operator": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false,
+"category": true
+},
+"order_set_attribute": {
+"order_set_attribute_id": false,
+"order_set_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"order_set_attribute_type": {
+"order_set_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"order_set_member": {
+"order_set_member_id": false,
+"order_type": false,
+"order_template": true,
+"order_template_type": true,
+"order_set_id": false,
+"sequence_number": false,
+"concept_id": false,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"order_type": {
+"order_type_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"java_class_name": false,
+"parent": true,
+"changed_by": true,
+"date_changed": true
+},
+"order_type_class_map": {
+"order_type_id": false,
+"concept_class_id": false
+},
+"outbox_event": {
+"id": false,
+"uuid": false,
+"event_type": false,
+"payload": false,
+"status": false,
+"error_count": false,
+"error_message": true,
+"completed_listeners": true,
+"creator": true,
+"date_created": false,
+"changed_by": true,
+"date_changed": false
+},
+"patient": {
+"patient_id": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"allergy_status": false
+},
+"patient_identifier": {
+"patient_identifier_id": false,
+"patient_id": false,
+"identifier": false,
+"identifier_type": false,
+"preferred": false,
+"location_id": true,
+"creator": false,
+"date_created": false,
+"date_changed": true,
+"changed_by": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"patient_program_id": true
+},
+"patient_identifier_type": {
+"patient_identifier_type_id": false,
+"name": false,
+"description": true,
+"format": true,
+"check_digit": false,
+"creator": false,
+"date_created": false,
+"required": false,
+"format_description": true,
+"validator": true,
+"location_behavior": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"uniqueness_behavior": true,
+"date_changed": true,
+"changed_by": true
+},
+"patient_program": {
+"patient_program_id": false,
+"patient_id": false,
+"program_id": false,
+"date_enrolled": true,
+"date_completed": true,
+"location_id": true,
+"outcome_concept_id": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false
+},
+"patient_program_attribute": {
+"patient_program_attribute_id": false,
+"patient_program_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"patient_state": {
+"patient_state_id": false,
+"patient_program_id": false,
+"state": false,
+"start_date": true,
+"end_date": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"form_namespace_and_path": true,
+"encounter_id": true
+},
+"person": {
+"person_id": false,
+"gender": true,
+"birthdate": true,
+"birthdate_estimated": false,
+"dead": false,
+"death_date": true,
+"cause_of_death": true,
+"creator": true,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false,
+"deathdate_estimated": false,
+"birthtime": true,
+"cause_of_death_non_coded": true
+},
+"person_address": {
+"person_address_id": false,
+"person_id": true,
+"preferred": false,
+"address1": true,
+"address2": true,
+"city_village": true,
+"state_province": true,
+"postal_code": true,
+"country": true,
+"latitude": true,
+"longitude": true,
+"start_date": true,
+"end_date": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"county_district": true,
+"address3": true,
+"address4": true,
+"address5": true,
+"address6": true,
+"date_changed": true,
+"changed_by": true,
+"uuid": false,
+"address7": true,
+"address8": true,
+"address9": true,
+"address10": true,
+"address11": true,
+"address12": true,
+"address13": true,
+"address14": true,
+"address15": true
+},
+"person_attribute": {
+"person_attribute_id": false,
+"person_id": false,
+"value": false,
+"person_attribute_type_id": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false
+},
+"person_attribute_type": {
+"person_attribute_type_id": false,
+"name": false,
+"description": true,
+"format": true,
+"foreign_key": true,
+"searchable": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"edit_privilege": true,
+"sort_weight": true,
+"uuid": false
+},
+"person_merge_log": {
+"person_merge_log_id": false,
+"winner_person_id": false,
+"loser_person_id": false,
+"creator": false,
+"date_created": false,
+"merged_data": false,
+"uuid": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"person_name": {
+"person_name_id": false,
+"preferred": false,
+"person_id": false,
+"prefix": true,
+"given_name": true,
+"middle_name": true,
+"family_name_prefix": true,
+"family_name": true,
+"family_name2": true,
+"family_name_suffix": true,
+"degree": true,
+"creator": false,
+"date_created": false,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"privilege": {
+"privilege": false,
+"description": true,
+"uuid": false,
+"date_changed": true,
+"date_created": true,
+"date_retired": true,
+"retire_reason": true,
+"retired": true,
+"creator": true,
+"retired_by": true,
+"changed_by": true,
+"name": true
+},
+"program": {
+"program_id": false,
+"concept_id": false,
+"outcomes_concept_id": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"name": false,
+"description": true,
+"uuid": false,
+"date_retired": true,
+"retire_reason": true,
+"retired_by": true
+},
+"program_attribute_type": {
+"program_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"program_workflow": {
+"program_workflow_id": false,
+"program_id": false,
+"concept_id": false,
+"creator": false,
+"date_created": false,
+"retired": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false
+},
+"program_workflow_state": {
+"program_workflow_state_id": false,
+"program_workflow_id": false,
+"concept_id": false,
+"initial": false,
+"terminal": false,
+"creator": false,
+"date_created": false,
+"retired": false,
+"changed_by": true,
+"date_changed": true,
+"uuid": false,
+"date_retired": true,
+"name": true,
+"retire_reason": true,
+"retired_by": true,
+"description": true
+},
+"provider": {
+"provider_id": false,
+"person_id": true,
+"name": true,
+"identifier": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"role_id": true,
+"speciality_id": true,
+"provider_role_id": true,
+"description": true
+},
+"provider_attribute": {
+"provider_attribute_id": false,
+"provider_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"provider_attribute_type": {
+"provider_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"provider_role": {
+"provider_role_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"referral_order": {
+"order_id": false,
+"specimen_source": true,
+"laterality": true,
+"clinical_history": true,
+"frequency": true,
+"number_of_repeats": true,
+"location": true
+},
+"relationship": {
+"relationship_id": false,
+"person_a": false,
+"relationship": false,
+"person_b": false,
+"start_date": true,
+"end_date": true,
+"creator": false,
+"date_created": false,
+"date_changed": true,
+"changed_by": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false
+},
+"relationship_type": {
+"relationship_type_id": false,
+"a_is_to_b": false,
+"b_is_to_a": false,
+"preferred": false,
+"weight": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"date_changed": true,
+"changed_by": true,
+"name": true
+},
+"report_object": {
+"report_object_id": false,
+"name": false,
+"description": true,
+"report_object_type": false,
+"report_object_sub_type": false,
+"xml_data": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false
+},
+"report_schema_xml": {
+"report_schema_id": false,
+"name": false,
+"description": false,
+"xml_data": false,
+"uuid": false
+},
+"role": {
+"role": false,
+"description": true,
+"uuid": false
+},
+"role_privilege": {
+"role": false,
+"privilege": false
+},
+"role_role": {
+"parent_role": false,
+"child_role": false
+},
+"scheduler_task_config": {
+"task_config_id": false,
+"name": false,
+"description": true,
+"schedulable_class": true,
+"start_time": true,
+"start_time_pattern": true,
+"repeat_interval": false,
+"start_on_startup": false,
+"started": false,
+"created_by": true,
+"date_created": true,
+"changed_by": true,
+"date_changed": true,
+"last_execution_time": true,
+"uuid": false,
+"date_retired": true,
+"retire_reason": true,
+"retired": true,
+"creator": true,
+"retired_by": true
+},
+"scheduler_task_config_property": {
+"task_config_property_id": false,
+"name": false,
+"value": true,
+"task_config_id": true
+},
+"serialized_object": {
+"serialized_object_id": false,
+"name": false,
+"description": true,
+"type": false,
+"subtype": false,
+"serialization_class": false,
+"serialized_data": false,
+"date_created": false,
+"creator": false,
+"date_changed": true,
+"changed_by": true,
+"retired": false,
+"date_retired": true,
+"retired_by": true,
+"retire_reason": true,
+"uuid": false
+},
+"shedlock": {
+"name": false,
+"lock_until": false,
+"locked_at": false,
+"locked_by": false
+},
+"test_order": {
+"order_id": false,
+"specimen_source": true,
+"laterality": true,
+"clinical_history": true,
+"frequency": true,
+"number_of_repeats": true,
+"location": true
+},
+"users": {
+"user_id": false,
+"system_id": false,
+"username": true,
+"password": true,
+"salt": true,
+"secret_question": true,
+"secret_answer": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"person_id": false,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false,
+"activation_key": true,
+"email": true
+},
+"user_property": {
+"user_id": false,
+"property": false,
+"property_value": true
+},
+"user_role": {
+"user_id": false,
+"role": false
+},
+"visit": {
+"visit_id": false,
+"patient_id": false,
+"visit_type_id": false,
+"date_started": false,
+"date_stopped": true,
+"indication_concept_id": true,
+"location_id": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true,
+"uuid": false
+},
+"visit_attribute": {
+"visit_attribute_id": false,
+"visit_id": false,
+"attribute_type_id": false,
+"value_reference": false,
+"uuid": false,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"voided": false,
+"voided_by": true,
+"date_voided": true,
+"void_reason": true
+},
+"visit_attribute_type": {
+"visit_attribute_type_id": false,
+"name": false,
+"description": true,
+"datatype": true,
+"datatype_config": true,
+"preferred_handler": true,
+"handler_config": true,
+"min_occurs": false,
+"max_occurs": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+},
+"visit_type": {
+"visit_type_id": false,
+"name": false,
+"description": true,
+"creator": false,
+"date_created": false,
+"changed_by": true,
+"date_changed": true,
+"retired": false,
+"retired_by": true,
+"date_retired": true,
+"retire_reason": true,
+"uuid": false
+}
+},
+"bool": {
+"allergy": [
+"voided"
+],
+"care_setting": [
+"retired"
+],
+"cohort": [
+"voided"
+],
+"cohort_member": [
+"voided"
+],
+"concept": [
+"retired",
+"is_set"
+],
+"concept_attribute": [
+"voided"
+],
+"concept_attribute_type": [
+"retired"
+],
+"concept_class": [
+"retired"
+],
+"concept_datatype": [
+"retired"
+],
+"concept_map_type": [
+"is_hidden",
+"retired"
+],
+"concept_name": [
+"locale_preferred",
+"voided"
+],
+"concept_name_tag": [
+"voided"
+],
+"concept_numeric": [
+"allow_decimal"
+],
+"concept_reference_source": [
+"retired"
+],
+"concept_reference_term": [
+"retired"
+],
+"conditions": [
+"voided"
+],
+"diagnosis_attribute": [
+"voided"
+],
+"diagnosis_attribute_type": [
+"retired"
+],
+"drug": [
+"combination",
+"retired"
+],
+"drug_order": [
+"as_needed",
+"dispense_as_written"
+],
+"drug_reference_map": [
+"retired"
+],
+"encounter": [
+"voided"
+],
+"encounter_diagnosis": [
+"voided"
+],
+"encounter_provider": [
+"voided"
+],
+"encounter_role": [
+"retired"
+],
+"encounter_type": [
+"retired"
+],
+"field": [
+"select_multiple",
+"retired"
+],
+"field_type": [
+"is_set"
+],
+"form": [
+"published",
+"retired"
+],
+"form_field": [
+"required"
+],
+"liquibasechangeloglock": [
+"LOCKED"
+],
+"location": [
+"retired"
+],
+"location_attribute": [
+"voided"
+],
+"location_attribute_type": [
+"retired"
+],
+"location_tag": [
+"retired"
+],
+"medication_dispense": [
+"as_needed",
+"was_substituted",
+"voided"
+],
+"notification_alert": [
+"satisfied_by_any",
+"alert_read"
+],
+"notification_alert_recipient": [
+"alert_read"
+],
+"obs": [
+"voided"
+],
+"orders": [
+"voided"
+],
+"order_attribute": [
+"voided"
+],
+"order_attribute_type": [
+"retired"
+],
+"order_frequency": [
+"retired"
+],
+"order_group": [
+"voided"
+],
+"order_group_attribute": [
+"voided"
+],
+"order_group_attribute_type": [
+"retired"
+],
+"order_set": [
+"retired"
+],
+"order_set_attribute": [
+"voided"
+],
+"order_set_attribute_type": [
+"retired"
+],
+"order_set_member": [
+"retired"
+],
+"order_type": [
+"retired"
+],
+"patient": [
+"voided"
+],
+"patient_identifier": [
+"preferred",
+"voided"
+],
+"patient_identifier_type": [
+"check_digit",
+"required",
+"retired"
+],
+"patient_program": [
+"voided"
+],
+"patient_program_attribute": [
+"voided"
+],
+"patient_state": [
+"voided"
+],
+"person": [
+"birthdate_estimated",
+"dead",
+"voided",
+"deathdate_estimated"
+],
+"person_address": [
+"preferred",
+"voided"
+],
+"person_attribute": [
+"voided"
+],
+"person_attribute_type": [
+"searchable",
+"retired"
+],
+"person_merge_log": [
+"voided"
+],
+"person_name": [
+"preferred",
+"voided"
+],
+"privilege": [
+"retired"
+],
+"program": [
+"retired"
+],
+"program_attribute_type": [
+"retired"
+],
+"program_workflow": [
+"retired"
+],
+"program_workflow_state": [
+"initial",
+"terminal",
+"retired"
+],
+"provider": [
+"retired"
+],
+"provider_attribute": [
+"voided"
+],
+"provider_attribute_type": [
+"retired"
+],
+"provider_role": [
+"retired"
+],
+"relationship": [
+"voided"
+],
+"relationship_type": [
+"preferred",
+"retired"
+],
+"report_object": [
+"voided"
+],
+"scheduler_task_config": [
+"start_on_startup",
+"started",
+"retired"
+],
+"serialized_object": [
+"retired"
+],
+"users": [
+"retired"
+],
+"visit": [
+"voided"
+],
+"visit_attribute": [
+"voided"
+],
+"visit_attribute_type": [
+"retired"
+],
+"visit_type": [
+"retired"
+]
+},
+"pk": {
+"allergy": [
+"allergy_id"
+],
+"allergy_reaction": [
+"allergy_reaction_id"
+],
+"care_setting": [
+"care_setting_id"
+],
+"clob_datatype_storage": [
+"id"
+],
+"cohort": [
+"cohort_id"
+],
+"cohort_member": [
+"cohort_member_id"
+],
+"concept": [
+"concept_id"
+],
+"concept_answer": [
+"concept_answer_id"
+],
+"concept_attribute": [
+"concept_attribute_id"
+],
+"concept_attribute_type": [
+"concept_attribute_type_id"
+],
+"concept_class": [
+"concept_class_id"
+],
+"concept_complex": [
+"concept_id"
+],
+"concept_datatype": [
+"concept_datatype_id"
+],
+"concept_description": [
+"concept_description_id"
+],
+"concept_map_type": [
+"concept_map_type_id"
+],
+"concept_name": [
+"concept_name_id"
+],
+"concept_name_tag": [
+"concept_name_tag_id"
+],
+"concept_numeric": [
+"concept_id"
+],
+"concept_proposal": [
+"concept_proposal_id"
+],
+"concept_reference_map": [
+"concept_map_id"
+],
+"concept_reference_range": [
+"concept_reference_range_id"
+],
+"concept_reference_source": [
+"concept_source_id"
+],
+"concept_reference_term": [
+"concept_reference_term_id"
+],
+"concept_reference_term_map": [
+"concept_reference_term_map_id"
+],
+"concept_set": [
+"concept_set_id"
+],
+"concept_state_conversion": [
+"concept_state_conversion_id"
+],
+"concept_stop_word": [
+"concept_stop_word_id"
+],
+"conditions": [
+"condition_id"
+],
+"diagnosis_attribute": [
+"diagnosis_attribute_id"
+],
+"diagnosis_attribute_type": [
+"diagnosis_attribute_type_id"
+],
+"drug": [
+"drug_id"
+],
+"drug_ingredient": [
+"drug_id",
+"ingredient_id"
+],
+"drug_order": [
+"order_id"
+],
+"drug_reference_map": [
+"drug_reference_map_id"
+],
+"encounter": [
+"encounter_id"
+],
+"encounter_diagnosis": [
+"diagnosis_id"
+],
+"encounter_provider": [
+"encounter_provider_id"
+],
+"encounter_role": [
+"encounter_role_id"
+],
+"encounter_type": [
+"encounter_type_id"
+],
+"field": [
+"field_id"
+],
+"field_answer": [
+"field_id",
+"answer_id"
+],
+"field_type": [
+"field_type_id"
+],
+"form": [
+"form_id"
+],
+"form_field": [
+"form_field_id"
+],
+"form_resource": [
+"form_resource_id"
+],
+"global_property": [
+"property"
+],
+"hl7_in_archive": [
+"hl7_in_archive_id"
+],
+"hl7_in_error": [
+"hl7_in_error_id"
+],
+"hl7_in_queue": [
+"hl7_in_queue_id"
+],
+"hl7_source": [
+"hl7_source_id"
+],
+"jobrunr_backgroundjobservers": [
+"id"
+],
+"jobrunr_jobs": [
+"id"
+],
+"jobrunr_metadata": [
+"id"
+],
+"jobrunr_migrations": [
+"id"
+],
+"jobrunr_recurring_jobs": [
+"id"
+],
+"liquibasechangeloglock": [
+"ID"
+],
+"location": [
+"location_id"
+],
+"location_attribute": [
+"location_attribute_id"
+],
+"location_attribute_type": [
+"location_attribute_type_id"
+],
+"location_tag": [
+"location_tag_id"
+],
+"location_tag_map": [
+"location_id",
+"location_tag_id"
+],
+"medication_dispense": [
+"medication_dispense_id"
+],
+"note": [
+"note_id"
+],
+"notification_alert": [
+"alert_id"
+],
+"notification_alert_recipient": [
+"alert_id",
+"user_id"
+],
+"notification_template": [
+"template_id"
+],
+"obs": [
+"obs_id"
+],
+"obs_reference_range": [
+"obs_reference_range_id"
+],
+"orders": [
+"order_id"
+],
+"order_attribute": [
+"order_attribute_id"
+],
+"order_attribute_type": [
+"order_attribute_type_id"
+],
+"order_frequency": [
+"order_frequency_id"
+],
+"order_group": [
+"order_group_id"
+],
+"order_group_attribute": [
+"order_group_attribute_id"
+],
+"order_group_attribute_type": [
+"order_group_attribute_type_id"
+],
+"order_set": [
+"order_set_id"
+],
+"order_set_attribute": [
+"order_set_attribute_id"
+],
+"order_set_attribute_type": [
+"order_set_attribute_type_id"
+],
+"order_set_member": [
+"order_set_member_id"
+],
+"order_type": [
+"order_type_id"
+],
+"order_type_class_map": [
+"order_type_id",
+"concept_class_id"
+],
+"outbox_event": [
+"id"
+],
+"patient": [
+"patient_id"
+],
+"patient_identifier": [
+"patient_identifier_id"
+],
+"patient_identifier_type": [
+"patient_identifier_type_id"
+],
+"patient_program": [
+"patient_program_id"
+],
+"patient_program_attribute": [
+"patient_program_attribute_id"
+],
+"patient_state": [
+"patient_state_id"
+],
+"person": [
+"person_id"
+],
+"person_address": [
+"person_address_id"
+],
+"person_attribute": [
+"person_attribute_id"
+],
+"person_attribute_type": [
+"person_attribute_type_id"
+],
+"person_merge_log": [
+"person_merge_log_id"
+],
+"person_name": [
+"person_name_id"
+],
+"privilege": [
+"privilege"
+],
+"program": [
+"program_id"
+],
+"program_attribute_type": [
+"program_attribute_type_id"
+],
+"program_workflow": [
+"program_workflow_id"
+],
+"program_workflow_state": [
+"program_workflow_state_id"
+],
+"provider": [
+"provider_id"
+],
+"provider_attribute": [
+"provider_attribute_id"
+],
+"provider_attribute_type": [
+"provider_attribute_type_id"
+],
+"provider_role": [
+"provider_role_id"
+],
+"referral_order": [
+"order_id"
+],
+"relationship": [
+"relationship_id"
+],
+"relationship_type": [
+"relationship_type_id"
+],
+"report_object": [
+"report_object_id"
+],
+"report_schema_xml": [
+"report_schema_id"
+],
+"role": [
+"role"
+],
+"role_privilege": [
+"role",
+"privilege"
+],
+"role_role": [
+"parent_role",
+"child_role"
+],
+"scheduler_task_config": [
+"task_config_id"
+],
+"scheduler_task_config_property": [
+"task_config_property_id"
+],
+"serialized_object": [
+"serialized_object_id"
+],
+"shedlock": [
+"name"
+],
+"test_order": [
+"order_id"
+],
+"users": [
+"user_id"
+],
+"user_property": [
+"user_id",
+"property"
+],
+"user_role": [
+"user_id",
+"role"
+],
+"visit": [
+"visit_id"
+],
+"visit_attribute": [
+"visit_attribute_id"
+],
+"visit_attribute_type": [
+"visit_attribute_type_id"
+],
+"visit_type": [
+"visit_type_id"
+]
+},
+"fk": {
+"allergy": {
+"changed_by": "users",
+"coded_allergen": "concept",
+"creator": "users",
+"encounter_id": "encounter",
+"patient_id": "patient",
+"severity_concept_id": "concept",
+"voided_by": "users"
+},
+"allergy_reaction": {
+"allergy_id": "allergy",
+"reaction_concept_id": "concept"
+},
+"care_setting": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"cohort": {
+"creator": "users",
+"changed_by": "users",
+"voided_by": "users"
+},
+"cohort_member": {
+"creator": "users",
+"patient_id": "patient",
+"cohort_id": "cohort"
+},
+"concept": {
+"class_id": "concept_class",
+"creator": "users",
+"datatype_id": "concept_datatype",
+"changed_by": "users",
+"retired_by": "users"
+},
+"concept_answer": {
+"answer_concept": "concept",
+"answer_drug": "drug",
+"creator": "users",
+"concept_id": "concept"
+},
+"concept_attribute": {
+"attribute_type_id": "concept_attribute_type",
+"changed_by": "users",
+"concept_id": "concept",
+"creator": "users",
+"voided_by": "users"
+},
+"concept_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"concept_class": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"concept_complex": {
+"concept_id": "concept"
+},
+"concept_datatype": {
+"creator": "users",
+"retired_by": "users"
+},
+"concept_description": {
+"concept_id": "concept",
+"changed_by": "users",
+"creator": "users"
+},
+"concept_map_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"concept_name": {
+"changed_by": "users",
+"concept_id": "concept",
+"creator": "users",
+"voided_by": "users"
+},
+"concept_name_tag": {
+"changed_by": "users"
+},
+"concept_name_tag_map": {
+"concept_name_id": "concept_name",
+"concept_name_tag_id": "concept_name_tag"
+},
+"concept_numeric": {
+"concept_id": "concept"
+},
+"concept_proposal": {
+"concept_id": "concept",
+"encounter_id": "encounter",
+"obs_concept_id": "concept",
+"obs_id": "obs",
+"changed_by": "users",
+"creator": "users"
+},
+"concept_proposal_tag_map": {
+"concept_proposal_id": "concept_proposal",
+"concept_name_tag_id": "concept_name_tag"
+},
+"concept_reference_map": {
+"creator": "users",
+"concept_id": "concept",
+"concept_map_type_id": "concept_map_type",
+"concept_reference_term_id": "concept_reference_term",
+"changed_by": "users"
+},
+"concept_reference_range": {
+"concept_id": "concept_numeric"
+},
+"concept_reference_source": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"concept_reference_term": {
+"concept_source_id": "concept_reference_source",
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"concept_reference_term_map": {
+"a_is_to_b_id": "concept_map_type",
+"term_a_id": "concept_reference_term",
+"term_b_id": "concept_reference_term",
+"changed_by": "users",
+"creator": "users"
+},
+"concept_set": {
+"concept_set": "concept",
+"creator": "users"
+},
+"concept_state_conversion": {
+"concept_id": "concept",
+"program_workflow_id": "program_workflow",
+"program_workflow_state_id": "program_workflow_state"
+},
+"conditions": {
+"changed_by": "users",
+"condition_coded": "concept",
+"condition_coded_name": "concept_name",
+"creator": "users",
+"patient_id": "patient",
+"previous_version": "conditions",
+"voided_by": "users",
+"encounter_id": "encounter"
+},
+"diagnosis_attribute": {
+"attribute_type_id": "diagnosis_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"diagnosis_id": "encounter_diagnosis",
+"voided_by": "users"
+},
+"diagnosis_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"drug": {
+"dosage_form": "concept",
+"changed_by": "users",
+"creator": "users",
+"dose_limit_units": "concept",
+"retired_by": "users",
+"concept_id": "concept",
+"route": "concept"
+},
+"drug_ingredient": {
+"drug_id": "drug",
+"ingredient_id": "concept",
+"units": "concept"
+},
+"drug_order": {
+"dose_units": "concept",
+"duration_units": "concept",
+"frequency": "order_frequency",
+"quantity_units": "concept",
+"route": "concept",
+"order_id": "orders",
+"drug_inventory_id": "drug"
+},
+"drug_reference_map": {
+"concept_map_type": "concept_map_type",
+"term_id": "concept_reference_term",
+"drug_id": "drug",
+"creator": "users",
+"changed_by": "users",
+"retired_by": "users"
+},
+"encounter": {
+"changed_by": "users",
+"form_id": "form",
+"creator": "users",
+"location_id": "location",
+"patient_id": "patient",
+"encounter_type": "encounter_type",
+"visit_id": "visit",
+"voided_by": "users"
+},
+"encounter_diagnosis": {
+"changed_by": "users",
+"diagnosis_coded": "concept",
+"diagnosis_coded_name": "concept_name",
+"condition_id": "conditions",
+"creator": "users",
+"encounter_id": "encounter",
+"patient_id": "patient",
+"voided_by": "users"
+},
+"encounter_provider": {
+"encounter_id": "encounter",
+"changed_by": "users",
+"creator": "users",
+"voided_by": "users",
+"encounter_role_id": "encounter_role",
+"provider_id": "provider"
+},
+"encounter_role": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"encounter_type": {
+"changed_by": "users",
+"edit_privilege": "privilege",
+"view_privilege": "privilege",
+"creator": "users",
+"retired_by": "users"
+},
+"field": {
+"concept_id": "concept",
+"field_type": "field_type",
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"field_answer": {
+"field_id": "field",
+"answer_id": "concept",
+"creator": "users"
+},
+"field_type": {
+"creator": "users"
+},
+"form": {
+"encounter_type": "encounter_type",
+"creator": "users",
+"changed_by": "users",
+"retired_by": "users"
+},
+"form_field": {
+"field_id": "field",
+"form_id": "form",
+"parent_form_field": "form_field",
+"creator": "users",
+"changed_by": "users"
+},
+"form_resource": {
+"changed_by": "users",
+"form_id": "form"
+},
+"global_property": {
+"changed_by": "users",
+"delete_privilege": "privilege",
+"edit_privilege": "privilege",
+"view_privilege": "privilege"
+},
+"hl7_in_queue": {
+"hl7_source": "hl7_source"
+},
+"hl7_source": {
+"creator": "users"
+},
+"location": {
+"changed_by": "users",
+"location_type_concept_id": "concept",
+"parent_location": "location",
+"creator": "users",
+"retired_by": "users"
+},
+"location_attribute": {
+"attribute_type_id": "location_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"location_id": "location",
+"voided_by": "users"
+},
+"location_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"location_tag": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"location_tag_map": {
+"location_id": "location",
+"location_tag_id": "location_tag"
+},
+"medication_dispense": {
+"changed_by": "users",
+"concept": "concept",
+"creator": "users",
+"dispenser": "provider",
+"dose_units": "concept",
+"drug_id": "drug",
+"drug_order_id": "drug_order",
+"encounter_id": "encounter",
+"frequency": "order_frequency",
+"location_id": "location",
+"patient_id": "patient",
+"quantity_units": "concept",
+"route": "concept",
+"status": "concept",
+"status_reason": "concept",
+"substitution_reason": "concept",
+"substitution_type": "concept",
+"type": "concept",
+"voided_by": "users"
+},
+"note": {
+"encounter_id": "encounter",
+"parent": "note",
+"obs_id": "obs",
+"patient_id": "patient",
+"changed_by": "users",
+"creator": "users"
+},
+"notification_alert": {
+"creator": "users",
+"changed_by": "users"
+},
+"notification_alert_recipient": {
+"user_id": "users",
+"alert_id": "notification_alert"
+},
+"obs": {
+"value_coded": "concept",
+"value_drug": "drug",
+"encounter_id": "encounter",
+"concept_id": "concept",
+"creator": "users",
+"obs_group_id": "obs",
+"location_id": "location",
+"value_coded_name_id": "concept_name",
+"order_id": "orders",
+"person_id": "person",
+"previous_version": "obs",
+"voided_by": "users"
+},
+"obs_reference_range": {
+"obs_id": "obs"
+},
+"orders": {
+"order_reason": "concept",
+"orderer": "provider",
+"creator": "users",
+"patient_id": "patient",
+"care_setting": "care_setting",
+"encounter_id": "encounter",
+"order_group_id": "order_group",
+"previous_order_id": "orders",
+"order_type_id": "order_type",
+"voided_by": "users"
+},
+"order_attribute": {
+"attribute_type_id": "order_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"order_id": "orders",
+"voided_by": "users"
+},
+"order_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"order_frequency": {
+"changed_by": "users",
+"concept_id": "concept",
+"creator": "users",
+"retired_by": "users"
+},
+"order_group": {
+"changed_by": "users",
+"creator": "users",
+"encounter_id": "encounter",
+"order_group_reason": "concept",
+"parent_order_group": "order_group",
+"patient_id": "patient",
+"previous_order_group": "order_group",
+"order_set_id": "order_set",
+"voided_by": "users"
+},
+"order_group_attribute": {
+"attribute_type_id": "order_group_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"order_group_id": "order_group",
+"voided_by": "users"
+},
+"order_group_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"order_set": {
+"category": "concept",
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"order_set_attribute": {
+"attribute_type_id": "order_set_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"order_set_id": "order_set",
+"voided_by": "users"
+},
+"order_set_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"order_set_member": {
+"changed_by": "users",
+"concept_id": "concept",
+"creator": "users",
+"order_set_id": "order_set",
+"order_type": "order_type",
+"retired_by": "users"
+},
+"order_type": {
+"changed_by": "users",
+"parent": "order_type",
+"creator": "users",
+"retired_by": "users"
+},
+"order_type_class_map": {
+"concept_class_id": "concept_class",
+"order_type_id": "order_type"
+},
+"outbox_event": {
+"changed_by": "users",
+"creator": "users"
+},
+"patient": {
+"patient_id": "person",
+"changed_by": "users",
+"creator": "users",
+"voided_by": "users"
+},
+"patient_identifier": {
+"identifier_type": "patient_identifier_type",
+"patient_id": "patient",
+"creator": "users",
+"voided_by": "users",
+"changed_by": "users",
+"location_id": "location",
+"patient_program_id": "patient_program"
+},
+"patient_identifier_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"patient_program": {
+"patient_id": "patient",
+"creator": "users",
+"location_id": "location",
+"outcome_concept_id": "concept",
+"program_id": "program",
+"changed_by": "users",
+"voided_by": "users"
+},
+"patient_program_attribute": {
+"attribute_type_id": "program_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"patient_program_id": "patient_program",
+"voided_by": "users"
+},
+"patient_state": {
+"patient_program_id": "patient_program",
+"changed_by": "users",
+"creator": "users",
+"encounter_id": "encounter",
+"voided_by": "users",
+"state": "program_workflow_state"
+},
+"person": {
+"cause_of_death": "concept",
+"changed_by": "users",
+"creator": "users",
+"voided_by": "users"
+},
+"person_address": {
+"person_id": "person",
+"creator": "users",
+"voided_by": "users",
+"changed_by": "users"
+},
+"person_attribute": {
+"changed_by": "users",
+"creator": "users",
+"voided_by": "users",
+"person_attribute_type_id": "person_attribute_type",
+"person_id": "person"
+},
+"person_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"edit_privilege": "privilege",
+"retired_by": "users"
+},
+"person_merge_log": {
+"changed_by": "users",
+"creator": "users",
+"loser_person_id": "person",
+"voided_by": "users",
+"winner_person_id": "person"
+},
+"person_name": {
+"person_id": "person",
+"creator": "users",
+"voided_by": "users"
+},
+"program": {
+"concept_id": "concept",
+"creator": "users",
+"outcomes_concept_id": "concept",
+"changed_by": "users"
+},
+"program_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"program_workflow": {
+"program_id": "program",
+"changed_by": "users",
+"concept_id": "concept",
+"creator": "users"
+},
+"program_workflow_state": {
+"changed_by": "users",
+"concept_id": "concept",
+"creator": "users",
+"program_workflow_id": "program_workflow"
+},
+"provider": {
+"provider_role_id": "provider_role",
+"changed_by": "users",
+"creator": "users",
+"person_id": "person",
+"retired_by": "users",
+"role_id": "concept",
+"speciality_id": "concept"
+},
+"provider_attribute": {
+"attribute_type_id": "provider_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"provider_id": "provider",
+"voided_by": "users"
+},
+"provider_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"referral_order": {
+"frequency": "order_frequency",
+"location": "concept",
+"order_id": "orders",
+"specimen_source": "concept"
+},
+"relationship": {
+"person_a": "person",
+"person_b": "person",
+"creator": "users",
+"voided_by": "users",
+"changed_by": "users",
+"relationship": "relationship_type"
+},
+"relationship_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"report_object": {
+"creator": "users",
+"changed_by": "users",
+"voided_by": "users"
+},
+"role_privilege": {
+"privilege": "privilege",
+"role": "role"
+},
+"role_role": {
+"child_role": "role",
+"parent_role": "role"
+},
+"scheduler_task_config": {
+"changed_by": "users",
+"created_by": "users"
+},
+"scheduler_task_config_property": {
+"task_config_id": "scheduler_task_config"
+},
+"serialized_object": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"test_order": {
+"frequency": "order_frequency",
+"location": "concept",
+"order_id": "orders",
+"specimen_source": "concept"
+},
+"users": {
+"person_id": "person",
+"creator": "users",
+"changed_by": "users",
+"retired_by": "users"
+},
+"user_property": {
+"user_id": "users"
+},
+"user_role": {
+"role": "role",
+"user_id": "users"
+},
+"visit": {
+"changed_by": "users",
+"creator": "users",
+"indication_concept_id": "concept",
+"location_id": "location",
+"patient_id": "patient",
+"visit_type_id": "visit_type",
+"voided_by": "users"
+},
+"visit_attribute": {
+"attribute_type_id": "visit_attribute_type",
+"changed_by": "users",
+"creator": "users",
+"visit_id": "visit",
+"voided_by": "users"
+},
+"visit_attribute_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+},
+"visit_type": {
+"changed_by": "users",
+"creator": "users",
+"retired_by": "users"
+}
+}
+}
